@@ -112,3 +112,85 @@ article p { margin: 0.4em 0; }
   border-radius: 8px;
   background: #4caf50;
 }
+/* ----- Division animation (math tab) ----- */
+.division-demo {
+  margin: 12px 0 28px;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+}
+.dd-board {
+  display: inline-grid;
+  grid-template-columns: repeat(4, 1.3em);
+  grid-auto-rows: 1.35em;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 2.6rem;
+  line-height: 1.35em;
+  margin: 8px 0 12px;
+}
+.dd-cell {
+  text-align: center;
+  transition: opacity 0.6s, background 0.4s, color 0.4s, transform 0.4s;
+}
+.dd-hidden { opacity: 0; }
+.dd-dim { opacity: 0.2; }
+/* the box: a line over the digits and a line down their left side */
+.dd-digit { border-top: 3px solid #1a1a1a; }
+.dd-first { border-left: 3px solid #1a1a1a; }
+.dd-line { border-top: 3px solid #1a1a1a; }
+.dd-minus { text-align: right; color: #777; }
+.dd-answer { color: #1565c0; font-weight: 700; }
+.dd-down { color: #e65100; }
+.dd-try { background: #fff3cd; }
+.dd-no { background: #ffcdd2; }
+.dd-yes { background: #c8e6c9; }
+.dd-final { background: #bbdefb; transform: scale(1.15); }
+.dd-caption {
+  min-height: 3.2em;
+  margin: 4px 0 10px;
+  font-size: 1.05rem;
+}
+.dd-result {
+  margin: 0 0 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2e7d32;
+  transition: opacity 0.6s;
+}
+.dd-play {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.dd-play:hover { background: #0d47a1; }
+.dd-play:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}
+
+/* ----- Music button (stays in the corner on every tab) ----- */
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  background: #1565c0;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+.music-toggle:hover { background: #0d47a1; }
+.music-toggle:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}

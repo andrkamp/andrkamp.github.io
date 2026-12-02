@@ -198,6 +198,9 @@
     <h1>math<h1>
      <h3>division with 3 dijets</h3>
     <p>first you need to write a square box put 248 in it (for 248 ivided by 4) and 4 outside the box can you do 2divided by 4 no! so reveal the 4 can you do 24 divided by 4 yes 6 so write a 6 above 4 and 0 above 8 do 60 times 4 240 do 248-240 then do 8 divided by 4 and add the two with the 60= 62 so thats the answer (also dont care of leftovers for the division in this)</p>
+    <!-- Animated long division: 248 divided by 4 (code in division-animation.js) -->
+    <div id="division-demo" class="division-demo"></div>
+    <script src="division-animation.js"></script>
   <h1>calculus</h1>
       
       <p></p>
@@ -256,6 +259,8 @@
 
   <!-- Background music: hidden player, no controls shown -->
   <audio id="bg-music" src="background-music.mp3" autoplay loop preload="auto"></audio>
+  <!-- Stops or starts the music. Its label follows the real state of the player. -->
+  <button type="button" id="music-toggle" class="music-toggle">Play music</button>
 
   <!-- ----- Background music script ----- -->
   <script>
@@ -265,7 +270,32 @@
       var music = document.getElementById('bg-music');
       music.volume = 0.4; // 0.0 (silent) to 1.0 (full volume)
 
-      function start() {
+      // ----- Stop / play music button -----
+      var toggle = document.getElementById('music-toggle');
+      var userStopped = false;  // once stopped, the first-click autoplay must not restart it
+
+      function showToggle() {
+        toggle.textContent = music.paused ? 'Play music' : 'Stop music';
+      }
+      music.addEventListener('play', showToggle);
+      music.addEventListener('pause', showToggle);
+      showToggle();
+
+      toggle.addEventListener('click', function () {
+        if (music.paused) {
+          userStopped = false;
+          music.play().catch(function () { /* blocked or file missing */ });
+        } else {
+          userStopped = true;
+          music.pause();
+        }
+      });
+
+      function start(e) {
+        // Don't start the music because of a press on the music button itself
+        // (the button's own click handler decides), or after the visitor stopped it.
+        if (userStopped) { return; }
+        if (e && e.target && e.target.closest && e.target.closest('#music-toggle')) { return; }
         music.play().then(function () {
           ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
             document.removeEventListener(evt, start);
