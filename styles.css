@@ -194,3 +194,45 @@ article p { margin: 0.4em 0; }
   outline: 3px solid #f9a825;
   outline-offset: 2px;
 }
+/* ----- Pig vs Pig game ----- */
+.pig-game {
+  display: block;
+  clear: both;
+  margin: 12px 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e0e0e0;
+}
+.pig-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 8px 0;
+}
+.pig-bar button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.pig-bar button:hover:not(:disabled) { background: #0d47a1; }
+.pig-bar button:disabled { background: #90a4ae; cursor: default; }
+.pig-bar button:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}
+#pig-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+#pig-phase { color: #c2557a; font-weight: 600; }
+#pig-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 360;
+  border: 3px solid #2e7d32;
+  border-radius: 8px;
+  background: #7cc576;
+}
