@@ -1,11 +1,11 @@
 // ----- Tabs -----
 // Clicking a tab shows its panel and hides the others.
 // Arrow keys, Home and End move between tabs (keyboard accessible).
-// The URL hash (#games, #videos, #code, #articles, #acknowledgements, #feedback) remembers the open tab.
+// The URL hash (#games, #videos, #code, #math, #credits, #viewers, #feedback, #shop) remembers the open tab.
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
 
-  function selectTab(tab, moveFocus) {
+  function selectTab(tab, moveFocus, keepUrl) {
     tabs.forEach(function (t) {
       var selected = (t === tab);
       t.setAttribute('aria-selected', selected ? 'true' : 'false');
@@ -13,7 +13,7 @@
       document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
     });
     if (moveFocus) { tab.focus(); }
-    history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    if (!keepUrl) { history.replaceState(null, '', '#' + tab.id.replace('tab-', '')); }
   }
 
   tabs.forEach(function (tab, i) {
@@ -29,6 +29,12 @@
   });
 
   // Open the tab named in the URL, e.g. ak-game15.com/#articles
+  // With no tab in the URL, open the tab marked aria-selected="true" (Games) and hide the rest.
   var fromHash = document.getElementById('tab-' + location.hash.slice(1));
-  if (fromHash && tabs.indexOf(fromHash) !== -1) { selectTab(fromHash, false); }
+  if (fromHash && tabs.indexOf(fromHash) !== -1) {
+    selectTab(fromHash, false);
+  } else {
+    var first = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+    selectTab(first, false, true);  // true = leave the address bar alone
+  }
 })();

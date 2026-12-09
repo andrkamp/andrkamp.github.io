@@ -89,44 +89,15 @@
       <a href="https://kyles-fungames.netlify.app/">other website #5</a> <p>by kyle.s</p>
     </div>
 <h2>my games</h2>
-      <div class="maze-game">
-      <h3>Car Maze</h3>
-      <p>Drive the car from the bottom to the checkered flag at the top. Don't touch the trees or spikes! Use the arrow keys on your keyboard to drive. You get 5 tokens every time you reach the checkered flag, plus 10 more every time you beat your best time. </p>
-      <p><strong>Remove spikes:</strong> press the "Remove spikes" button to spend 10 tokens and turn every spike into grass you can drive on. Trees still crash you. Press "Reset maze" to bring the spikes back and turn the "Remove spikes" button on again. Resetting keeps your tokens and best time, and it does not give back the 10 tokens.</p>
-
-      <canvas id="maze-canvas" width="800" height="360" role="img" aria-label="Car maze game board"></canvas>
-
-      <!-- Start button, timer and game messages sit below the board -->
-      <div class="maze-bar">
-        <button type="button" id="maze-start">Start</button>
-        <span id="maze-timer">Time: 0.0 s</span>
-        <span id="maze-best"></span>
-        <span id="maze-tokens">Tokens: 0</span>
-      </div>
-      <div class="maze-bar">
-        <button type="button" id="maze-remove-spikes">Remove spikes</button>
-        <button type="button" id="maze-reset">Reset maze</button>
-      </div>
-
-      <p id="maze-status" aria-live="polite">Press Start to play.</p>
+    <!-- Each game opens on its own page, which has a Back button to this tab -->
+    <div class="game">
+      <a href="car-maze.html">Car Maze</a>
+      <span>drive the car to the checkered flag and earn tokens</span>
     </div>
-    <!-- Pig vs Pig game (code in pig-vs-pig.js) -->
-    <div class="pig-game">
-      <h3>Pig vs Pig</h3>
-      <p>Two pigs, 10 acorns on each side. You are the orange pig on the right. Use the arrow keys to move. Eat all 10 acorns on the left side before the left pig eats yours. The first pig to eat all 10 of the other side's acorns wins.</p>
-      <p><strong>How the left pig plays:</strong> it moves up and down at random for 4 seconds to guard its acorns, then runs across for 4 seconds to eat yours, and keeps repeating. The pigs can't walk through each other, so you can block the left pig, or sneak past it while it is guarding.</p>
-
-      <canvas id="pig-canvas" width="800" height="360" role="img" aria-label="Pig vs Pig game board"></canvas>
-
-      <div class="pig-bar">
-        <button type="button" id="pig-start">Start</button>
-        <span id="pig-score"></span>
-        <span id="pig-phase"></span>
-      </div>
-
-      <p id="pig-status" aria-live="polite">Press Start to play.</p>
+    <div class="game">
+      <a href="pig-vs-pig.html">Pig vs Pig</a>
+      <span>eat the other pig's acorns before it eats yours</span>
     </div>
-<a href="page  2 pig game .html">pig v pig</a>
 
     <p>More games coming soon...</p>
   </section>
@@ -251,6 +222,9 @@
   <h4>ver 02.04.07 &mdash;new game</h4>
 
   
+
+  <!-- Tab switching code lives in tabs.js (same folder as this page) -->
+  <script src="tabs.js"></script>
 
   <!-- Background music: hidden player, no controls shown -->
   <audio id="bg-music" src="background-music.mp3" autoplay loop preload="auto"></audio>

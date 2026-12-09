@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car Maze - ak-games15.com</title>
+  <!-- Page styles live in styles.css (same folder as this page) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Takes you back to the Games tab on the main page -->
+  <p><a class="back-button" href="index.html#games">&larr; Back</a></p>
+
+  <!-- Car Maze game (code in maze-game.js, pictures in the img folder) -->
+  <div class="maze-game">
+    <h1>Car Maze</h1>
+    <p>Drive the car from the bottom to the checkered flag at the top. Don't touch the trees or spikes! Use the arrow keys on your keyboard to drive. You get 5 tokens every time you reach the checkered flag, plus 10 more every time you beat your best time.</p>
+    <p><strong>Remove spikes:</strong> press the "Remove spikes" button to spend 10 tokens and turn every spike into grass you can drive on. Trees still crash you. Press "Reset maze" to bring the spikes back and turn the "Remove spikes" button on again. Resetting keeps your tokens and best time, and it does not give back the 10 tokens.</p>
+
+    <canvas id="maze-canvas" width="800" height="360" role="img" aria-label="Car maze game board"></canvas>
+
+    <!-- Start button, timer and game messages sit below the board -->
+    <div class="maze-bar">
+      <button type="button" id="maze-start">Start</button>
+      <span id="maze-timer">Time: 0.0 s</span>
+      <span id="maze-best"></span>
+      <span id="maze-tokens">Tokens: 0</span>
+    </div>
+    <div class="maze-bar">
+      <button type="button" id="maze-remove-spikes">Remove spikes</button>
+      <button type="button" id="maze-reset">Reset maze</button>
+    </div>
+
+    <p id="maze-status" aria-live="polite">Press Start to play.</p>
+  </div>
+
+  <script src="maze-game.js"></script>
+</body>
+</html>
