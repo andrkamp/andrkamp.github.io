@@ -252,3 +252,65 @@ article p { margin: 0.4em 0; }
   outline: 3px solid #f9a825;
   outline-offset: 2px;
 }
+/* ----- Step-by-step math animations (calculus and order of operations) ----- */
+.step-demo {
+  margin: 12px 0 28px;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+}
+.step-board {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.9rem;
+  margin: 8px 0 12px;
+  /* keep room for every line so the text and button below don't jump around */
+  min-height: calc(var(--lines, 6) * 1.6em);
+}
+.step-line {
+  white-space: pre-wrap;
+  line-height: 1.4;
+  padding: 0.1em 0;
+  animation: step-in 0.6s;
+}
+.step-line span {
+  border-radius: 4px;
+  padding: 0 2px;
+  transition: background 0.4s;
+}
+.step-res { background: #c8e6c9; }
+/* after .step-res, so a result that is about to be used turns yellow with the rest */
+.step-try { background: #fff3cd; }
+.step-final span { background: #bbdefb; font-weight: 700; }
+.step-caption {
+  min-height: 4.8em;
+  margin: 4px 0 10px;
+  font-size: 1.05rem;
+}
+.step-result {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2e7d32;
+  transition: opacity 0.6s;
+}
+.step-hidden { opacity: 0; }
+.step-play {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.step-play:hover { background: #0d47a1; }
+.step-play:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}
+/* Slides each new line in. It never changes opacity, so the text can't end up hidden. */
+@keyframes step-in {
+  from { transform: translateY(-8px); }
+  to { transform: none; }
+}
