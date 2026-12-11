@@ -14,8 +14,9 @@
   <!-- Pig vs Pig game (code in pig-vs-pig.js) -->
   <div class="pig-game">
     <h1>Pig vs Pig</h1>
-    <p>Two pigs, 10 acorns on each side. You are the orange pig on the right. Use the arrow keys to move. Eat all 10 acorns on the left side before the left pig eats yours. The first pig to eat all 10 of the other side's acorns wins.</p>
-    <p><strong>How the left pig plays:</strong> it moves up and down at random for 4 seconds to guard its acorns, then runs across for 4 seconds to eat yours, and keeps repeating. The pigs can't walk through each other, so you can block the left pig, or sneak past it while it is guarding.</p>
+    <p>Two pigs, 10 acorns on each side, in 5 pairs. You are the orange pig on the right. Use the arrow keys to move. Eat all 10 acorns on the left side before the left pig eats yours. The first pig to eat all 10 of the other side's acorns wins.</p>
+    <p><strong>The brick walls:</strong> a narrow brick wall separates each pair of acorns from the next one. The walls run from the edge of the board almost to the middle, so every pair is in its own lane. To eat a different pair, a pig has to go all the way back to the open space in the middle, then into the next lane. A pig standing in a lane also blocks that lane.</p>
+    <p><strong>How the left pig plays:</strong> it moves up and down at random in the middle for 4 seconds, then goes into a lane on your side for 4 seconds to eat your acorns, and keeps repeating. The pigs can't walk through each other or through the walls, so you can block the left pig, or sneak past it while it is guarding.</p>
 
     <canvas id="pig-canvas" width="800" height="360" role="img" aria-label="Pig vs Pig game board"></canvas>
 
