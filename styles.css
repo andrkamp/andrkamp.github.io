@@ -314,3 +314,66 @@ article p { margin: 0.4em 0; }
   from { transform: translateY(-8px); }
   to { transform: none; }
 }
+/* ----- Checkers game ----- */
+.checkers-game {
+  display: block;
+  clear: both;
+  margin: 12px 0 28px;
+  padding-bottom: 16px;
+}
+.checkers-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 12px 0;
+}
+#checkers-canvas {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 3px solid #5d4037;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.checkers-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 150px;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+}
+.checkers-side p { margin: 2px 0; }
+/* the turn signal: a big red or black disc */
+.checkers-light {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid #ffd600;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+  transition: background 0.3s;
+}
+.checkers-light-red { background: #e53935; }
+.checkers-light-black { background: #1b1b1b; }
+.checkers-turn { font-weight: 700; font-size: 1.1rem; }
+.checkers-side button {
+  font: inherit;
+  font-weight: 600;
+  margin-top: 8px;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.checkers-side button:hover { background: #0d47a1; }
+.checkers-side button:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}

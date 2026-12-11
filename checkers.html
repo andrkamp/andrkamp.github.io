@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkers - ak-games15.com</title>
+  <!-- Page styles live in styles.css (same folder as this page) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Takes you back to the Games tab on the main page -->
+  <p><a class="back-button" href="index.html#games">&larr; Back</a></p>
+
+  <!-- Checkers game (code in checkers-game.js) -->
+  <div class="checkers-game">
+    <h1>Checkers</h1>
+    <p>A game for two players on one screen. One player is red and the other is black. Red goes first, and the signal on the side of the board shows whose turn it is.</p>
+    <p><strong>How to move:</strong> touch the piece you want to move, then touch the square you want to put it on. The green dots show where the piece can go. A piece moves one square diagonally forward.</p>
+    <p><strong>Capturing:</strong> jump diagonally over an opponent piece into the empty square behind it and that piece is removed. If you can capture, you must capture, and if the same piece can jump again it must keep going.</p>
+    <p><strong>Kings:</strong> when a piece reaches the other side of the board it becomes a king and is drawn thicker. A king can move and capture both forward and backward.</p>
+    <p><strong>Winning:</strong> you win when the other player has no pieces left or cannot move.</p>
+
+    <div class="checkers-layout">
+      <canvas id="checkers-canvas" width="480" height="480" role="img" aria-label="Checkers board"></canvas>
+
+      <!-- The signal on the side of the board: red or black, whoever's turn it is -->
+      <div class="checkers-side">
+        <div id="checkers-light" class="checkers-light checkers-light-red" role="img" aria-label="Red's turn"></div>
+        <p id="checkers-turn" class="checkers-turn">Red's turn</p>
+        <p id="checkers-red-count"></p>
+        <p id="checkers-black-count"></p>
+        <button type="button" id="checkers-new">New game</button>
+      </div>
+    </div>
+
+    <p id="checkers-status" aria-live="polite">Red goes first. Touch the piece you want to move.</p>
+  </div>
+
+  <script src="checkers-game.js"></script>
+</body>
+</html>

@@ -191,6 +191,17 @@
     try { localStorage.setItem('carMazeTokens', String(count)); } catch (e) { /* storage blocked */ }
   }
 
+  // Token top-up: each time the game opens, a player with fewer than 500 tokens gets
+  // 100000 more. A new player (nothing saved yet) counts as 0, so they start with 100000.
+  // A player with 500 or more tokens keeps exactly what they have.
+  var TOP_UP_BELOW = 500;
+  var TOP_UP_AMOUNT = 100000;
+
+  function topUpTokens() {
+    var tokens = loadTokens();
+    if (tokens < TOP_UP_BELOW) { saveTokens(tokens + TOP_UP_AMOUNT); }
+  }
+
   function showTokens() {
     if (tokensEl) { tokensEl.textContent = 'Tokens: ' + loadTokens(); }
   }
@@ -355,6 +366,7 @@
   if (resetBtn) { resetBtn.addEventListener('click', resetMaze); }
 
   showBest();
+  topUpTokens();   // runs every time the game opens
   showTokens();
   draw();
 })();
