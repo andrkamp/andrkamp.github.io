@@ -1,13 +1,16 @@
 // ----- "How a small HTML page works" (Code tab) -----
-// Shows the source code of a tiny web page, with one example script in it.
-// Under the code is a button. Pressing it shows what each part of the HTML and
-// of the JavaScript does, and tints the matching lines of the code in the same color.
+// Shows the source code of a tiny web page, one line of code per row, with one
+// example script in it. Under the code is a button. Pressing it starts a walk
+// through the code: an arrow points to a line, the explanation of that line appears
+// in orange letters right under it, then the arrow moves to the next line, and so on.
 // The page needs: <div id="html-example" class="html-example"></div>
 (function () {
   var root = document.getElementById('html-example');
   if (!root) { return; }
 
-  // ----- The example page that is shown (a plain list of lines) -----
+  var STEP_MS = 4000;   // how long the arrow stays on each line
+
+  // ----- The example page that is shown. Every item is ONE line of code. -----
   var CODE = [
     '<!DOCTYPE html>',
     '<html>',
@@ -30,29 +33,28 @@
     '</html>'
   ];
 
-  // ----- What each part does. "from" and "to" are line numbers in CODE (starting at 1) -----
-  var PARTS = [
-    { from: 1, to: 1, kind: 'HTML',
-      text: 'Tells the browser this is an HTML5 page.' },
-    { from: 2, to: 2, kind: 'HTML',
-      text: 'The <html> tag wraps the whole page. It closes with </html> on the last line.' },
-    { from: 3, to: 5, kind: 'HTML',
-      text: 'The <head> holds information about the page. The <title> is the text shown on the browser tab. It is not drawn on the page itself.' },
-    { from: 6, to: 6, kind: 'HTML',
-      text: 'The <body> holds everything the visitor sees on the page.' },
-    { from: 7, to: 8, kind: 'HTML',
-      text: 'A big heading that says "Hello!" and a button that says "Click me". Each has an id (greeting and change) which is a name the script can use to find it.' },
-    { from: 10, to: 10, kind: 'HTML',
-      text: 'The <script> tag starts the JavaScript. The browser runs it as soon as it reaches this line. It closes with </script>.' },
-    { from: 11, to: 12, kind: 'JavaScript',
-      text: 'Finds the button and the heading by their ids and stores each one in a variable (a named box), so the script can use them below.' },
-    { from: 14, to: 16, kind: 'JavaScript',
-      text: 'Says what should happen when the button is clicked: change the heading text to "You clicked the button!". Nothing happens until someone clicks.' },
-    { from: 17, to: 19, kind: 'HTML',
-      text: 'Closes the script, the body, and the page.' }
-  ];
+  // ----- What each line does, by line number (starting at 1). Blank lines have no note. -----
+  var NOTES = {
+    1:  'Tells the browser this is an HTML5 page.',
+    2:  'Starts the page. Everything is inside the <html> tag, which closes on the last line.',
+    3:  'The <head> holds information about the page. It is not drawn on the screen.',
+    4:  'The <title> is the text shown on the browser tab.',
+    5:  'Ends the head.',
+    6:  'The <body> holds everything the visitor sees on the page.',
+    7:  'HTML: a big heading that says "Hello!". Its id, greeting, is a name the script uses to find it.',
+    8:  'HTML: a button that says "Click me". Its id, change, is a name the script uses to find it.',
+    10: 'Starts the JavaScript. The browser runs it as soon as it reaches this line.',
+    11: 'JavaScript: finds the button by its id and keeps it in a variable named button (a named box).',
+    12: 'JavaScript: finds the heading by its id and keeps it in a variable named greeting.',
+    14: 'JavaScript: says what to do when the button is clicked. Nothing happens until someone clicks.',
+    15: 'When the button is clicked, this line changes the heading text to "You clicked the button!".',
+    16: 'Ends the instructions that run on a click.',
+    17: 'Ends the script.',
+    18: 'Ends the body.',
+    19: 'Ends the page.'
+  };
 
-  var PART_COLORS = 6;   // styles.css has this many colors; parts take turns using them
+  var ARROW = '\u25B6';   // the arrow that points at the current line
 
   // ----- Build the page -----
   var title = document.createElement('p');
@@ -65,81 +67,108 @@
   var codeEl = document.createElement('code');
   codeBox.appendChild(codeEl);
 
+  // Each line is its own block element (a div), so the code is always shown one line
+  // per row, even if the style sheet did not load.
   var lineEls = [];
+  var arrowEls = [];
   CODE.forEach(function (text, i) {
-    var line = document.createElement('span');
+    var line = document.createElement('div');
     line.className = 'hx-line';
+
+    var arrow = document.createElement('span');
+    arrow.className = 'hx-arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = ARROW;
+
     var num = document.createElement('span');
     num.className = 'hx-num';
+    num.setAttribute('aria-hidden', 'true');
     num.textContent = String(i + 1);
+
     var body = document.createElement('span');
     body.className = 'hx-text';
-    body.textContent = text === '' ? ' ' : text;   // textContent, so the < > in the code are shown, not run
+    body.textContent = text === '' ? ' ' : text;   // textContent: the < > in the code are shown, not run
+
+    line.appendChild(arrow);
     line.appendChild(num);
     line.appendChild(body);
     codeEl.appendChild(line);
     lineEls.push(line);
+    arrowEls.push(arrow);
   });
+
+  // The orange explanation. It is moved so it sits right under the current line.
+  var note = document.createElement('div');
+  note.className = 'hx-note';
+  note.setAttribute('aria-hidden', 'true');   // the status line below is what screen readers read
 
   var button = document.createElement('button');
   button.type = 'button';
   button.className = 'hx-button';
-  button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-controls', 'hx-explain');
   button.textContent = 'Show what the code does';
 
-  var explain = document.createElement('div');
-  explain.id = 'hx-explain';
-  explain.className = 'hx-explain';
-  explain.hidden = true;
+  // A hint that stays visible next to the button.
+  var hint = document.createElement('p');
+  hint.className = 'hx-hint';
+  hint.textContent = 'An arrow will go down the code one line at a time, with the explanation in orange.';
 
-  var intro = document.createElement('p');
-  intro.textContent = 'The page has two jobs. The HTML builds what you see (a heading and a button). The JavaScript makes it react when you click. Each color below matches the same-colored lines in the code above.';
-  explain.appendChild(intro);
-
-  var list = document.createElement('ol');
-  list.className = 'hx-list';
-  PARTS.forEach(function (part, i) {
-    var item = document.createElement('li');
-    item.className = 'hx-item hx-color-' + (i % PART_COLORS);
-
-    var label = document.createElement('strong');
-    var lines = part.from === part.to ? 'Line ' + part.from : 'Lines ' + part.from + '-' + part.to;
-    label.textContent = lines + ' (' + part.kind + '): ';
-    item.appendChild(label);
-    item.appendChild(document.createTextNode(part.text));
-    list.appendChild(item);
-  });
-  explain.appendChild(list);
+  // Read out by screen readers only (the orange text already shows the same words).
+  var status = document.createElement('p');
+  status.className = 'hx-sr';
+  status.setAttribute('aria-live', 'polite');
 
   var result = document.createElement('p');
   result.className = 'hx-result';
+  result.hidden = true;
   result.textContent = 'What the visitor sees: the heading "Hello!" and a button. After pressing the button, the heading changes to "You clicked the button!".';
-  explain.appendChild(result);
 
   root.appendChild(title);
   root.appendChild(codeBox);
   root.appendChild(button);
-  root.appendChild(explain);
+  root.appendChild(hint);
+  root.appendChild(status);
+  root.appendChild(result);
 
-  // ----- Colors on the code lines (only while the explanation is open) -----
-  function tintLines(on) {
-    lineEls.forEach(function (el) {
-      for (var c = 0; c < PART_COLORS; c++) { el.classList.remove('hx-color-' + c); }
-    });
-    if (!on) { return; }
-    PARTS.forEach(function (part, i) {
-      for (var n = part.from; n <= part.to; n++) {
-        lineEls[n - 1].classList.add('hx-color-' + (i % PART_COLORS));
-      }
-    });
+  // ----- The walk through the code -----
+  // Only lines that have a note are visited (blank lines are skipped).
+  var STEPS = [];
+  CODE.forEach(function (text, i) { if (NOTES[i + 1]) { STEPS.push(i + 1); } });
+
+  var timers = [];
+
+  function clearMarks() {
+    lineEls.forEach(function (el) { el.classList.remove('hx-current'); });
+    if (note.parentNode) { note.parentNode.removeChild(note); }
   }
 
-  button.addEventListener('click', function () {
-    var open = explain.hidden;          // it is closed now, so this click opens it
-    explain.hidden = !open;
-    tintLines(open);
-    button.setAttribute('aria-expanded', open ? 'true' : 'false');
-    button.textContent = open ? 'Hide the explanation' : 'Show what the code does';
-  });
+  function showLine(lineNumber) {
+    clearMarks();
+    var el = lineEls[lineNumber - 1];
+    el.classList.add('hx-current');
+    note.textContent = NOTES[lineNumber];
+    codeEl.insertBefore(note, el.nextSibling);   // right under the line it explains
+    status.textContent = 'Line ' + lineNumber + ': ' + NOTES[lineNumber];
+  }
+
+  function stop() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+
+  function play() {
+    stop();
+    clearMarks();
+    result.hidden = true;
+    button.textContent = 'Replay';
+    STEPS.forEach(function (lineNumber, i) {
+      timers.push(setTimeout(function () { showLine(lineNumber); }, i * STEP_MS));
+    });
+    // after the last line has been explained, say what the visitor sees
+    timers.push(setTimeout(function () {
+      result.hidden = false;
+      status.textContent = result.textContent;
+    }, STEPS.length * STEP_MS));
+  }
+
+  button.addEventListener('click', play);
 })();
