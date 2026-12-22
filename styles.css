@@ -466,3 +466,64 @@ article p { margin: 0.4em 0; }
   white-space: nowrap;
   border: 0;
 }
+/* ----- Smiley Dash game ----- */
+.dash-game {
+  display: block;
+  clear: both;
+  margin: 12px 0 28px;
+  padding-bottom: 16px;
+}
+#dash-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 300;
+  border: 3px solid #2e7d32;
+  border-radius: 8px;
+  background: #e1f5fe;
+}
+.dash-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 8px 0;
+}
+.dash-bar button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.dash-bar button:hover:not(:disabled) { background: #0d47a1; }
+.dash-bar button:disabled { background: #90a4ae; cursor: default; }
+#dash-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+#dash-best { color: #2e7d32; font-weight: 600; }
+/* the big up arrow button under the game */
+.dash-jump {
+  display: block;
+  margin: 8px auto;
+  width: 96px;
+  height: 72px;
+  font-size: 2.4rem;
+  line-height: 1;
+  border: none;
+  border-radius: 14px;
+  background: #8e24aa;
+  color: #fff;
+  cursor: pointer;
+  touch-action: manipulation;   /* no double-tap zoom on phones */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dash-jump:hover { background: #6a1b9a; }
+.dash-jump:active { transform: scale(0.95); }
+.dash-bar button:focus-visible,
+.dash-jump:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}

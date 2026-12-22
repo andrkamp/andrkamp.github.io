@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smiley Dash - ak-games15.com</title>
+  <!-- Page styles live in styles.css (same folder as this page) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Takes you back to the Games tab on the main page -->
+  <p><a class="back-button" href="index.html#games">&larr; Back</a></p>
+
+  <!-- Smiley Dash game (code in smiley-dash.js) -->
+  <div class="dash-game">
+    <h1>Smiley Dash</h1>
+    <p>A geometry dash style game. The smiley square is racing through the grass. Purple and pink balls of different sizes roll toward it. Press the <strong>up arrow</strong> on your keyboard, or the up arrow button under the game, to jump over them.</p>
+    <p>If the square touches a ball, the game stops. The game gets faster the longer you last. Your score is the number of balls you jump over, and your best score is saved in this browser.</p>
+
+    <canvas id="dash-canvas" width="800" height="300" role="img" aria-label="Smiley Dash game board"></canvas>
+
+    <div class="dash-bar">
+      <button type="button" id="dash-start">Start</button>
+      <span id="dash-score">Score: 0</span>
+      <span id="dash-best"></span>
+    </div>
+
+    <!-- Up arrow button: jump without the keyboard -->
+    <button type="button" id="dash-jump" class="dash-jump" aria-label="Jump">&#9650;</button>
+
+    <p id="dash-status" aria-live="polite">Press Start to play.</p>
+  </div>
+
+  <script src="smiley-dash.js"></script>
+</body>
+</html>
