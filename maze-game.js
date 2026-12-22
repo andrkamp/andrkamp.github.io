@@ -359,6 +359,45 @@
 
   window.addEventListener('blur', clearKeys);
 
+  // ----- On-screen arrow buttons -----
+  // For touch screens, or for anyone who would rather not use the keyboard.
+  // Holding a button down works the same as holding the matching arrow key.
+  function makeArrowPad(beforeEl) {
+    var pad = document.createElement('div');
+    pad.className = 'arrow-pad';
+    pad.setAttribute('role', 'group');
+    pad.setAttribute('aria-label', 'Arrow buttons');
+    [['up', '\u25B2', 'Up'], ['left', '\u25C0', 'Left'], ['down', '\u25BC', 'Down'], ['right', '\u25B6', 'Right']].forEach(function (b) {
+      var dir = b[0];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'arrow-btn arrow-' + dir;
+      btn.textContent = b[1];
+      btn.setAttribute('aria-label', b[2]);
+      function press(e) {
+        if (e) { e.preventDefault(); }
+        if (playing) { keys[dir] = true; }
+      }
+      function release() { keys[dir] = false; }
+      // mouse, finger, or pen: move while the button is held down
+      btn.addEventListener('pointerdown', function (e) {
+        press(e);
+        try { btn.setPointerCapture(e.pointerId); } catch (err) { /* not supported */ }
+      });
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('lostpointercapture', release);
+      btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });  // no long-press menu on phones
+      // keyboard users: holding Enter or Space on a focused button works the same way
+      btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { press(e); } });
+      btn.addEventListener('keyup', function (e) { if (e.key === 'Enter' || e.key === ' ') { release(); } });
+      btn.addEventListener('blur', release);
+      pad.appendChild(btn);
+    });
+    beforeEl.parentNode.insertBefore(pad, beforeEl);
+  }
+
+  makeArrowPad(statusEl);   // the buttons go right above the game message
   startBtn.addEventListener('click', startGame);
   for (var b = 0; b < removeSpikesBtns.length; b++) {
     removeSpikesBtns[b].addEventListener('click', removeSpikes);
