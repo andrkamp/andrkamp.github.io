@@ -246,16 +246,46 @@
      <div class="game">
     <a href="ver 02.04.06.html">ver 02.04.06</a>       
   </div>
-     <div class="game">
-       <a href="ver 2.5.0.html">ver 02.05.00</a>
+   <div class="game">
+   <a href="ver 2.5.0.html">ver 02.05.00</a>
   </div>
  <h1>just links</h1>
 <p>want to play </p> <a href="https://chess.com">chess</a> <p>click chess</p>
+  <p>try this</p>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Takes you back to the Games tab on the main page -->
+  <p><a class="back-button" href="index.html#games">&larr; Back</a></p>
+
+  <!-- Smiley Dash game (code in smiley-dash.js) -->
+  <div class="dash-game">
+    <h1>Smiley Dash</h1>
+    <p>A geometry dash style game. The smiley square is racing through the grass. Purple and pink balls of different sizes roll toward it. Press the <strong>up arrow</strong> on your keyboard, or the up arrow button under the game, to jump over them.</p>
+    <p>If the square touches a ball, the game stops. The game gets faster the longer you last. Your score is the number of balls you jump over, and your best score is saved in this browser.</p>
+
+    <canvas id="dash-canvas" width="800" height="300" role="img" aria-label="Smiley Dash game board"></canvas>
+
+    <div class="dash-bar">
+      <button type="button" id="dash-start">Start</button>
+      <span id="dash-score">Score: 0</span>
+      <span id="dash-best"></span>
+    </div>
+
+    <!-- Up arrow button: jump without the keyboard -->
+    <button type="button" id="dash-jump" class="dash-jump" aria-label="Jump">&#9650;</button>
+
+    <p id="dash-status" aria-live="polite">Press Start to play.</p>
+  </div>
+
+  <script src="smiley-dash.js"></script>
+</body>
+</html>
 </section>
 
     <img src="https://dn711307.ca.archive.org/0/items/hqdefault_1/hqdefault_(1).jpg" alt="the coconut song image">
      <h1>for more admin and for rewards play more!</h1>
-  <h4>ver 02.05.05 &mdash;NEW GAME</h4>
+  <h4>ver 02.05.06 &mdash;NEW GAME</h4>
 
   <!-- Tab switching code lives in tabs.js (same folder as this page). Without this line the tabs do nothing. -->
   <script src="tabs.js"></script>
