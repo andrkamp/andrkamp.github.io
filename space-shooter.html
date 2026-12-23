@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Shooter - ak-games15.com</title>
+  <!-- Page styles live in styles.css (same folder as this page) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Takes you back to the Games tab on the main page -->
+  <p><a class="back-button" href="index.html#games">&larr; Back</a></p>
+
+  <!-- Space Shooter game (code in space-shooter.js) -->
+  <div class="space-game">
+    <h1>Space Shooter</h1>
+    <p>Spaceships are flying down from the stars. Move your gun at the bottom and shoot them down before they reach the bottom. If a spaceship touches the bottom, you lose. Every spaceship you shoot down gives you 1 point, and the spaceships fly faster the longer you play.</p>
+    <p><strong>Controls:</strong> move the gun with the left and right arrow keys, or hold the &#9664; and &#9654; buttons under the game. Shoot with the space bar, or with the FIRE button between the arrows. Hold FIRE or the space bar to keep shooting. Your best score is saved in this browser.</p>
+
+    <canvas id="space-canvas" width="600" height="640" role="img" aria-label="Space Shooter game board"></canvas>
+
+    <div class="space-bar">
+      <button type="button" id="space-start">Start</button>
+      <span id="space-score">Score: 0</span>
+      <span id="space-best"></span>
+    </div>
+
+    <!-- On-screen controls: move left, shoot, move right -->
+    <div class="space-controls" role="group" aria-label="Game controls">
+      <button type="button" id="space-left" class="space-btn" aria-label="Move left">&#9664;</button>
+      <button type="button" id="space-fire" class="space-btn space-fire">FIRE</button>
+      <button type="button" id="space-right" class="space-btn" aria-label="Move right">&#9654;</button>
+    </div>
+
+    <p id="space-status" aria-live="polite">Press Start to play.</p>
+  </div>
+
+  <script src="space-shooter.js"></script>
+</body>
+</html>

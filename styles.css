@@ -562,3 +562,82 @@ article p { margin: 0.4em 0; }
 .arrow-left { grid-column: 1; grid-row: 2; }
 .arrow-down { grid-column: 2; grid-row: 2; }
 .arrow-right { grid-column: 3; grid-row: 2; }
+/* ----- Space Shooter game ----- */
+.space-game {
+  display: block;
+  clear: both;
+  margin: 12px 0 28px;
+  padding-bottom: 16px;
+}
+#space-canvas {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  aspect-ratio: 600 / 640;
+  margin: 0 auto;
+  border: 3px solid #283593;
+  border-radius: 8px;
+  background: #05060f;
+}
+.space-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 8px 0;
+}
+.space-bar button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #1565c0;
+  color: #fff;
+  cursor: pointer;
+}
+.space-bar button:hover:not(:disabled) { background: #0d47a1; }
+.space-bar button:disabled { background: #90a4ae; cursor: default; }
+#space-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+#space-best { color: #2e7d32; font-weight: 600; }
+.space-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+  touch-action: none;           /* holding a button must not scroll or zoom the page */
+  user-select: none;
+  -webkit-user-select: none;
+}
+.space-btn {
+  width: 76px;
+  height: 64px;
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  border: none;
+  border-radius: 12px;
+  background: #283593;
+  color: #fff;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.space-btn:hover { background: #1a237e; }
+.space-btn:active { transform: scale(0.95); }
+.space-fire {
+  width: 110px;
+  font-size: 1.15rem;
+  background: #c62828;
+}
+.space-fire:hover { background: #8e0000; }
+.space-bar button:focus-visible,
+.space-btn:focus-visible {
+  outline: 3px solid #f9a825;
+  outline-offset: 2px;
+}
