@@ -641,3 +641,32 @@ article p { margin: 0.4em 0; }
   outline: 3px solid #f9a825;
   outline-offset: 2px;
 }
+/* ----- Happy New Year banner (top of the page) ----- */
+.new-year {
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0 14px;
+  padding: 34px 12px;
+  border-radius: 12px;
+  text-align: center;
+  /* a dark night sky, so the white snowflakes show up */
+  background: linear-gradient(160deg, #081a45 0%, #14358f 55%, #2457c9 100%);
+}
+.ny-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;      /* never blocks clicks on anything */
+}
+.ny-text {
+  position: relative;        /* sits above the falling pieces */
+  margin: 0;
+  font-size: clamp(1.7rem, 6.2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+}
+.ny-year { color: #ffd740; }
