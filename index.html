@@ -1,193 +1,289 @@
 <!doctype html>
-<html lang="en"> 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ak-games15.com</title>
-  <!-- Page styles live in styles.css (same folder as this page)--> 
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <!-- New Year greeting with falling snowflakes and confetti (code in new-year.js) -->
-  <div id="new-year" class="new-year">
-    <canvas class="ny-canvas" aria-hidden="true"></canvas>
-    <p class="ny-text">Happy New Year <span class="ny-year">2027</span></p>
-  </div>
-  <script src="new-year.js"></script>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Background Image</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ak-games15.com</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Background image -->
   <style>
     body {
       background-image: url("https://static.vecteezy.com/system/resources/previews/048/741/672/original/lens-flare-star-isolated-against-a-transparent-background-png.png");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      background-attachment: fixed; }
+      background-attachment: fixed;
+    }
   </style>
 </head>
+
 <body>
-</body>
-</html>
+
+  <!-- New Year greeting -->
+  <div id="new-year" class="new-year">
+    <canvas class="ny-canvas" aria-hidden="true"></canvas>
+    <p class="ny-text">
+      Happy New Year <span class="ny-year">2027</span>
+    </p>
+  </div>
+
+  <script src="new-year.js"></script>
+
   <!-- Tab buttons -->
   <div class="tabs" role="tablist" aria-label="Site sections">
-    <button role="tab" id="tab-games" aria-controls="panel-games" aria-selected="true"> Games</button>
-    <button role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1">links</button>
-    </div>
-  <!-- Games tab -->
-  <section class="panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games" tabindex="0">
+
+    <button
+      type="button"
+      role="tab"
+      id="tab-games"
+      aria-controls="panel-games"
+      aria-selected="true">
+      Games
+    </button>
+
+    <button
+      type="button"
+      role="tab"
+      id="tab-links"
+      aria-controls="panel-links"
+      aria-selected="false"
+      tabindex="-1">
+      Links
+    </button>
+
+  </div>
+
+  <!-- ================= GAMES TAB ================= -->
+
+  <section
+    class="panel"
+    id="panel-games"
+    role="tabpanel"
+    aria-labelledby="tab-games"
+    tabindex="0">
+
     <h2>Games</h2>
-    <!-- Links to other games -->
+
+    <!-- Other games -->
+
     <div class="game">
       <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/250px-Roblox_Corporation_2025_logo.svg.png" alt="Roblox logo">
-      <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer" title="Roblox website">Roblox</a>
+      <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">Roblox</a>
     </div>
 
     <div class="game">
       <img src="https://iconape.com/wp-content/files/iu/380457/svg/380457.png" alt="Minecraft logo">
-      <a href="https://www.minecraft.net/en-us" target="_blank" rel="noopener noreferrer" title="Minecraft website">Minecraft</a>
+      <a href="https://www.minecraft.net/en-us" target="_blank" rel="noopener noreferrer">Minecraft</a>
     </div>
 
     <div class="game">
       <img src="https://gamescout.gg/wp-content/uploads/2023/10/game_fortnite.png" alt="Fortnite logo">
-      <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer" title="Fortnite website">Fortnite</a>
+      <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer">Fortnite</a>
     </div>
 
     <div class="game">
       <img src="https://www.minikoyuncu.org/wp-content/uploads/2025/11/thief-puzzle.png" alt="Thief Puzzle logo">
-      <a href="https://www.crazygames.com/game/thief-puzzle" target="_blank" rel="noopener noreferrer" title="Thief Puzzle website">Thief Puzzle</a>
+      <a href="https://www.crazygames.com/game/thief-puzzle" target="_blank" rel="noopener noreferrer">Thief Puzzle</a>
     </div>
-     <div class="game">
+
+    <div class="game">
       <img src="https://kevin.games/assets/images/new/geometry-dash.png" alt="Geometry Dash logo">
-      <a href="https://geodash.org/" target="_blank" rel="noopener noreferrer" title="Geometry Dash website">Geometry Dash</a>
+      <a href="https://geodash.org/" target="_blank" rel="noopener noreferrer">Geometry Dash</a>
     </div>
 
-   <div class="game">
-    <img src="https://img.favpng.com/1/22/21/subway-surfers-gangstar-new-orleans-openworld-blades-of-brim-game-table-top-racing-png-favpng-7XBUvUCKmmfqwy5LeGeszfV49_t.jpg" alt="subway serfers logo">
-    <a href="https://www.playmox.com/game/subway-surfers/#google_vignette">subway serfers</a>
-   </div>
-
-<div class="game">
- <img src="https://www.doodlebaseballgame.com/data/image/options/logo-doodle-baseball.webp" alt="doodle baseball image">
-<a href="https://www.google.com/logos/2019/july4th19/r6/july4th19.html">doodle baseball</a>
-</div>
-
- <div class="game">
-<img src="https://c.mql5.com/avatar/2023/4/644AD34D-02E0_big.png" alt="dino game image">
- <a href="https://chromedino.com/">internet dino game</a>
+    <div class="game">
+      <img src="https://img.favpng.com/1/22/21/subway-surfers-gangstar-new-orleans-openworld-blades-of-brim-game-table-top-racing-png-favpng-7XBUvUCKmmfqwy5LeGeszfV49_t.jpg" alt="Subway Surfers logo">
+      <a href="https://www.playmox.com/game/subway-surfers/#google_vignette" target="_blank" rel="noopener noreferrer">Subway Surfers</a>
     </div>
-<h2>my games</h2>
-    <!-- Each game opens on its own page, which has a Blue button to this tab -->
+
+    <div class="game">
+      <img src="https://www.doodlebaseballgame.com/data/image/options/logo-doodle-baseball.webp" alt="Doodle Baseball image">
+      <a href="https://www.google.com/logos/2019/july4th19/r6/july4th19.html" target="_blank" rel="noopener noreferrer">Doodle Baseball</a>
+    </div>
+
+    <div class="game">
+      <img src="https://c.mql5.com/avatar/2023/4/644AD34D-02E0_big.png" alt="Dino game image">
+      <a href="https://chromedino.com/" target="_blank" rel="noopener noreferrer">Internet Dino Game</a>
+    </div>
+
+    <!-- My games -->
+
+    <h2>My Games</h2>
+
     <div class="game">
       <a href="car-maze.html">Car Maze</a>
-      <span>drive the car to the checkered flag and earn tokens</span><h3>reward for playing:100000 toekens</h3>
+      <span>Drive the car to the checkered flag and earn tokens.</span>
+      <h3>Reward for playing: 100000 tokens</h3>
     </div>
+
     <div class="game">
       <a href="pig-vs-pig.html">Pig vs Pig</a>
-      <span>eat the other pig's acorns before it eats yours</span>
+      <span>Eat the other pig's acorns before it eats yours.</span>
     </div>
+
     <div class="game">
       <a href="checkers.html">Checkers</a>
-      <span>a two player board game, red against black</span> <h3>no ai bots only people</h3>
+      <span>A two-player board game, red against black.</span>
+      <h3>No AI bots, only people!</h3>
     </div>
+
     <div class="game">
       <a href="smiley-dash.html">Smiley Dash</a>
-      <span>a geometry dash style game: jump over the purple and pink balls</span>
+      <span>A Geometry Dash-style game: jump over the purple and pink balls.</span>
     </div>
+
     <div class="game">
       <a href="space-shooter.html">Space Shooter</a>
-      <span>shoot down the spaceships before they reach the bottom</span>
+      <span>Shoot down the spaceships before they reach the bottom.</span>
     </div>
-    <p>More games coming soon...</p>
-  </section>
-    <!--link tab-->
-<section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" tabindex="0">
-   <h2>other websites</h2>
 
-    <h4>(not made by me)</h4>
+    <p>More games coming soon...</p>
+
+  </section>
+
+  <!-- ================= LINKS TAB ================= -->
+
+  <section
+    class="panel"
+    id="panel-links"
+    role="tabpanel"
+    aria-labelledby="tab-links"
+    tabindex="0">
+
+    <h2>Other Websites</h2>
+
+    <h4>(Not made by me)</h4>
+
     <div class="game">
-    <a href="https://playgama.com/?utm_source=bing&utm_medium=cpc&utm_campaign=Bing_Search_US_eng_Desktop_General_eCPA&utm_campaign_id=522280371&utm_adgroup=general&utm_adgroup_id=1312819378275024&utm_term=default&utm_content=cid-522280371|gid-1312819378275024|aid-82051445738855|net-o|dvc-c&utm_target=kwd-82052466698952:loc-190&utm_network=o&utm_device=c&msclkid=320f55de8193194ca0be3ede622e2a22">other website #1</a>
-         </div>
-      <div class="game">
-    <a href="https://freegames.org/">other websites #2</a>
-             </div>
-        <div class="game">
-    <a href="https://www.crazygames.com/">other website #3</a>
-       </div>
-    <div class="game">
-      <p><strong><a href="https://jackburkes.com/" target="_blank" rel="noopener noreferrer" title="Jack B.'s website">other website #4</a> <p>by jack.b</p>
+      <a href="https://playgama.com/" target="_blank" rel="noopener noreferrer">Other Website #1</a>
     </div>
+
     <div class="game">
-      <a href="https://kyles-fungames.netlify.app/">other website #5</a> <p>by kyle.s</p>
+      <a href="https://freegames.org/" target="_blank" rel="noopener noreferrer">Other Website #2</a>
     </div>
-  <h2>past versions</h2>
-  <div class="game">
-    <a href="ver 1.00.00 .html">ver 1.00.00</a>
-  </div>
-  <div class="game">
-    <a href="ver 2.00.01.html">ver 2.00.01</a> <p>our bigest update yet</p>
-  </div>
-     <div class="game">
-    <a href="ver 02.04.06.html">ver 02.04.06</a>       
-  </div>
-   <div class="game">
-   <a href="ver 2.5.0.html">ver 02.05.00</a>
-  </div>
-  <h1>tab links</h1>
-  <div class="game">
-  <a href="images.html">images</a>
-  </div>
+
     <div class="game">
-  <a href="videos.html">videos</a>
+      <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer">Other Website #3</a>
     </div>
+
     <div class="game">
-  <a href="code.html">code</a>
+      <a href="https://jackburkes.com/" target="_blank" rel="noopener noreferrer">Other Website #4</a>
+      <p>By jack.b</p>
     </div>
+
     <div class="game">
-  <a href="credits.html">credits</a>
+      <a href="https://kyles-fungames.netlify.app/" target="_blank" rel="noopener noreferrer">Other Website #5</a>
+      <p>By kyle.s</p>
     </div>
+
+    <!-- Past versions -->
+
+    <h2>Past Versions</h2>
+
     <div class="game">
-  <a href="feedback.html">feedback</a>
+      <a href="ver%201.00.00%20.html">ver 1.00.00</a>
     </div>
+
     <div class="game">
-  <a href="viewers.html">viewers</a>
+      <a href="ver%202.00.01.html">ver 2.00.01</a>
+      <p>Our biggest update yet!</p>
     </div>
-</head>
-<body>
-</section>
-     <h1>for more admin and for rewards play more!</h1>
-  <h4>ver 02.05.07 &mdash;images</h4>
-  <!-- Tab switching code lives in tabs.js (same folder as this page). Without this line the tabs do nothing. -->
+
+    <div class="game">
+      <a href="ver%2002.04.06.html">ver 02.04.06</a>
+    </div>
+
+    <div class="game">
+      <a href="ver%202.5.0.html">ver 02.05.00</a>
+    </div>
+
+    <!-- Tab links -->
+
+    <h2>Tab Links</h2>
+
+    <div class="game">
+      <a href="images.html">Images</a>
+    </div>
+
+    <div class="game">
+      <a href="videos.html">Videos</a>
+    </div>
+
+    <div class="game">
+      <a href="code.html">Code</a>
+    </div>
+
+    <div class="game">
+      <a href="credits.html">Credits</a>
+    </div>
+
+    <div class="game">
+      <a href="feedback.html">Feedback</a>
+    </div>
+
+    <div class="game">
+      <a href="viewers.html">Viewers</a>
+    </div>
+
+  </section>
+
+  <!-- Footer information -->
+
+  <h2>For more admin and rewards, play more!</h2>
+
+  <h4>ver 02.05.07 &mdash; images</h4>
+
+  <!-- Tab switching code -->
   <script src="tabs.js"></script>
 
-  <!-- Background music: hidden player, no controls shown -->
-  <audio id="bg-music" src="background-music.mp3" autoplay loop preload="auto"></audio>
-  <!-- Stops or starts the music. Its label follows the real state of the player. -->
-  <button type="button" id="music-toggle" class="music-toggle">Play music</button>
+  <!-- ================= BACKGROUND MUSIC ================= -->
 
-  <!-- ----- Background music script ----- -->
+  <audio
+    id="bg-music"
+    src="background-music.mp3"
+    autoplay
+    loop
+    preload="auto">
+  </audio>
+
+  <button type="button" id="music-toggle" class="music-toggle">
+    Play music
+  </button>
+
   <script>
-    // Browsers usually block sound until the visitor interacts with the page.
-    // Try to play right away; if blocked, start on the first click, tap, or key press.
     (function () {
       var music = document.getElementById('bg-music');
-      music.volume = 0.4; // 0.0 (silent) to 1.0 (full volume)
-
-      // ----- Stop / play music button -----
       var toggle = document.getElementById('music-toggle');
-      var userStopped = false;  // once stopped, the first-click autoplay must not restart it
+
+      if (!music || !toggle) return;
+
+      music.volume = 0.4;
+
+      var userStopped = false;
 
       function showToggle() {
-        toggle.textContent = music.paused ? 'Play music' : 'Stop music';
+        toggle.textContent = music.paused
+          ? 'Play music'
+          : 'Stop music';
       }
+
       music.addEventListener('play', showToggle);
       music.addEventListener('pause', showToggle);
+
       showToggle();
 
       toggle.addEventListener('click', function () {
         if (music.paused) {
           userStopped = false;
-          music.play().catch(function () { /* blocked or file missing */ });
+
+          music.play().catch(function () {
+            showToggle();
+          });
+
         } else {
           userStopped = true;
           music.pause();
@@ -195,15 +291,24 @@
       });
 
       function start(e) {
-        // Don't start the music because of a press on the music button itself
-        // (the button's own click handler decides), or after the visitor stopped it.
-        if (userStopped) { return; }
-        if (e && e.target && e.target.closest && e.target.closest('#music-toggle')) { return; }
+        if (userStopped || !music.paused) return;
+
+        if (
+          e &&
+          e.target &&
+          e.target.closest &&
+          e.target.closest('#music-toggle')
+        ) {
+          return;
+        }
+
         music.play().then(function () {
           ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
             document.removeEventListener(evt, start);
           });
-        }).catch(function () { /* still blocked, wait for interaction */ });
+        }).catch(function () {
+          // Wait for another visitor interaction.
+        });
       }
 
       ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
@@ -213,5 +318,6 @@
       start();
     })();
   </script>
+
 </body>
 </html>
