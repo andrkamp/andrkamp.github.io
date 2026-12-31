@@ -1,84 +1,17 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>ak-game15.com</title>
- <style>
-
-        input {
-            padding: 12px;
-            width: 220px;
-            border-radius: 8px;
-        }
-
-        button {
-            padding: 12px;
-            background: red;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-
-        #response {
-            color: orange;
-            font-size: 25px;
-            font-weight: bold;
-            margin-top: 30px;
-        }
-    </style>
-</head>
-
-<body>
-
-     <input type="text" id="search"
-           placeholder="Type something...">
-
-    <button onclick="roast()">Search</button>
-
-    <p id="response"></p>
-
-    <script>
-        function roast() {
-
-            let insults = [
-                "You're so ugly, your mirror filed a complaint! 💀",
-                "Your brain has left the chat! 😂",
-                "Even your shadow is embarrassed! 😭",
-                "You're built like a broken charger! 💀",
-                "Your personality needs a software update!",
-                "You're the reason instructions exist! 🤣",
-                "Even Internet Explorer is faster than you!"
-                " your so dumb you ate the sahara desert thinking it was the sahara dessert!!!"
-            ];
-
-            let text = document.getElementById("search").value;
-
-            if (text.trim() !== "") {
-
-                let random = Math.floor(Math.random() * insults.length);
-
-                document.getElementById("response").innerHTML =
-                    insults[random];
-
-                setTimeout(function() {
-                    document.getElementById("response").innerHTML = "";
-                }, 5000);
-            }
-        }
-    </script>
-
-</body>
-</html>
-
-
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Background image -->
   <style>
+    /* Background image */
     body {
       background-image: url("https://static.vecteezy.com/system/resources/previews/055/325/015/large_2x/dynamic-blue-and-red-electric-lightning-bolt-with-striking-intensity-isolated-on-a-transparent-background-blue-red-electric-lightning-isolated-on-transparent-background-free-png.png");
       background-size: cover;
@@ -86,22 +19,124 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
+
+    /* Roast Machine */
+    .roast-machine {
+      text-align: center;
+      padding: 20px;
+      margin: 10px;
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      border-radius: 12px;
+    }
+
+    .roast-machine input {
+      padding: 12px;
+      width: 220px;
+      border-radius: 8px;
+      border: 1px solid gray;
+    }
+
+    .roast-machine button {
+      padding: 12px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #response {
+      color: orange;
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
   </style>
 </head>
 
 <body>
-<h1>welcome and</h1>
+
+  <!-- ================= ROAST MACHINE ================= -->
+
+  <div class="roast-machine">
+
+    <h2>🔥 ROAST MACHINE 🔥</h2>
+
+    <p>Type anything and get roasted!</p>
+
+    <input
+      type="text"
+      id="search"
+      placeholder="Type something..."
+    >
+
+    <button type="button" onclick="roast()">
+      Roast Me
+    </button>
+
+    <p id="response"></p>
+
+  </div>
+
+  <script>
+    let roastTimer;
+
+    function roast() {
+
+      let insults = [
+        "You're so ugly, your mirror filed a complaint! 💀",
+        "Your brain has left the chat! 😂",
+        "Even your shadow is embarrassed! 😭",
+        "You're built like a broken charger! 💀",
+        "Your personality needs a software update!",
+        "You're the reason instructions exist! 🤣",
+        "Even Internet Explorer is faster than you!",
+        "You're so dumb you ate the Sahara Desert thinking it was the Sahara Dessert!!!",
+        "Your WiFi has more connections than you!",
+        "Even a potato has more processing power!",
+        "You're built like a loading screen!",
+        "Google couldn't find your common sense!"
+      ];
+
+      let text = document.getElementById("search").value;
+      let response = document.getElementById("response");
+
+      if (text.trim() !== "") {
+
+        let random = Math.floor(Math.random() * insults.length);
+
+        response.innerHTML = insults[random];
+
+        clearTimeout(roastTimer);
+
+        roastTimer = setTimeout(function() {
+          response.innerHTML = "";
+        }, 5000);
+      }
+    }
+  </script>
+
+  <!-- ================= MAIN WEBSITE ================= -->
+
+  <h1>welcome and</h1>
+
   <!-- New Year greeting -->
+
   <div id="new-year" class="new-year">
+
     <canvas class="ny-canvas" aria-hidden="true"></canvas>
+
     <p class="ny-text">
       Happy New Year <span class="ny-year">2027</span>
     </p>
+
   </div>
 
   <script src="new-year.js"></script>
 
-  <!-- Tab buttons -->
+  <!-- ================= TAB BUTTONS ================= -->
+
   <div class="tabs" role="tablist" aria-label="Site sections">
 
     <button
@@ -299,13 +334,14 @@
 
   </section>
 
-  <!-- Footer information -->
+  <!-- ================= FOOTER ================= -->
 
   <h2>For more admin and rewards, play more!</h2>
 
   <h4>ver 02.05.08 &mdash;less cluttered</h4>
 
   <!-- Tab switching code -->
+
   <script src="tabs.js"></script>
 
   <!-- ================= BACKGROUND MUSIC ================= -->
@@ -324,6 +360,7 @@
 
   <script>
     (function () {
+
       var music = document.getElementById('bg-music');
       var toggle = document.getElementById('music-toggle');
 
@@ -345,7 +382,9 @@
       showToggle();
 
       toggle.addEventListener('click', function () {
+
         if (music.paused) {
+
           userStopped = false;
 
           music.play().catch(function () {
@@ -353,12 +392,16 @@
           });
 
         } else {
+
           userStopped = true;
           music.pause();
+
         }
+
       });
 
       function start(e) {
+
         if (userStopped || !music.paused) return;
 
         if (
@@ -371,12 +414,15 @@
         }
 
         music.play().then(function () {
+
           ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
             document.removeEventListener(evt, start);
           });
+
         }).catch(function () {
           // Wait for another visitor interaction.
         });
+
       }
 
       ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
@@ -384,6 +430,7 @@
       });
 
       start();
+
     })();
   </script>
 
