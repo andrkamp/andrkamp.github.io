@@ -5,7 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <title>ak-game15.com</title>
+<style>
+.game-search {
+  display: flex;
+  max-width: 500px;
+  margin: 20px auto;
+  background: #111;
+  border: 2px solid #00aaff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 12px #0088ff55;
+}
 
+.game-search input {
+  flex: 1;
+  padding: 14px;
+  background: #111;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.game-search button {
+  padding: 14px 22px;
+  background: #008cff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.game-search button:hover {
+  background: #0055ff;
+}
+</style>
+
+<form class="game-search"
+      onsubmit="searchGames(event)">
+  <input
+    type="search"
+    id="gameSearch"
+    placeholder="Search games..."
+  >
+  <button type="submit">SEARCH</button>
+</form>
+
+<script>
+function searchGames(event) {
+  event.preventDefault();
+
+  const query =
+    document.getElementById("gameSearch").value.trim();
+
+  if (!query) return;
+
+  window.location.href =
+    "/?s=" + encodeURIComponent(query);
+}
+</script>
+Features:
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="styles.css">
 
