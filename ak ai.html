@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<p>does not know history and must put full sentences</p>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AK AI</title>
 
@@ -47,6 +47,14 @@ header h1 {
     color: #bbf7d0;
 }
 
+#clock {
+    text-align: center;
+    padding: 12px;
+    background: #172440;
+    font-size: 16px;
+    color: #93c5fd;
+}
+
 #chat {
     height: 450px;
     overflow-y: auto;
@@ -73,50 +81,41 @@ header h1 {
     margin-right: 15%;
 }
 
-.controls {
+.input-area {
     display: flex;
     gap: 8px;
-    padding: 13px;
-    background: #0d1426;
+    padding: 12px;
+    background: #18233b;
 }
 
 input {
     flex: 1;
     min-width: 0;
-    padding: 14px;
+    padding: 13px;
     border-radius: 9px;
-    border: none;
-    font-size: 15px;
+    border: 1px solid #475569;
+    background: #080d1c;
+    color: white;
+    font-size: 16px;
 }
 
 button {
+    padding: 12px 16px;
     border: none;
     border-radius: 9px;
-    padding: 12px 17px;
-    background: #dc2626;
+    background: #2563eb;
     color: white;
     cursor: pointer;
 }
 
 button:hover {
-    filter: brightness(1.2);
+    background: #1d4ed8;
 }
 
 .clear {
-    display: block;
-    margin: 12px auto;
-    background: #334155;
-}
-
-@media(max-width:450px) {
-    .controls {
-        flex-wrap: wrap;
-    }
-
-    .controls input {
-        width: 100%;
-        flex-basis: 100%;
-    }
+    width: 100%;
+    border-radius: 0;
+    background: #991b1b;
 }
 </style>
 </head>
@@ -126,36 +125,33 @@ button:hover {
 <div class="container">
 
 <header>
-    <h1>🤖 AK AI</h1>
-    <p>Your personal AI assistant</p>
-    <p>Advanced Mathematics & Science</p>
-    <div class="status" id="status">
-        Loading AI...
-    </div>
+    <h1>AK AI</h1>
+    <div class="status">● Online | Learning Mode Enabled</div>
 </header>
+
+<div id="clock"></div>
 
 <div id="chat">
     <div class="message bot">
-Hello! I'm AK AI! 😎
+        Hello! I'm AK AI! 😎
 
-I'm ready to help you with mathematics,
-science, calculus, algebra and more!
+        I can help with mathematics, calculus, science,
+        history, geography, technology and general knowledge.
 
-What would you like to know?
+        Ask me anything!
     </div>
 </div>
 
-<div class="controls">
-    <input
-        id="input"
-        type="text"
+<div class="input-area">
+    <input id="input" type="text"
         placeholder="Ask AK AI anything..."
         autocomplete="off">
+
     <button onclick="send()">Send</button>
 </div>
 
 <button class="clear" onclick="clearChat()">
-Clear Chat
+    Clear Chat
 </button>
 
 </div>
@@ -163,525 +159,708 @@ Clear Chat
 <script>
 
 // ====================================
-// AK AI MEMORY
+// TIME AND DATE SYSTEM
 // ====================================
 
-const chat = document.getElementById("chat");
 const input = document.getElementById("input");
+const chat = document.getElementById("chat");
 
-let functionsMemory = {};
-
-
-// ====================================
-// CHAT SYSTEM
-// ====================================
-
-function addMessage(message,type) {
-
-    const div = document.createElement("div");
-
-    div.className = "message " + type;
-    div.textContent = message;
-
-    chat.appendChild(div);
-
-    chat.scrollTop = chat.scrollHeight;
+function getCurrentTime() {
+    return new Date().toLocaleTimeString("en-US");
 }
 
+function getCurrentDate() {
+    return new Date().toLocaleDateString("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+}
+
+function getTimezone() {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+}
+
+function updateClock() {
+    document.getElementById("clock").textContent =
+        "🕒 " + getCurrentTime() + " | " + getCurrentDate();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
 
 // ====================================
-// CHECK LIBRARIES
+// HISTORY KNOWLEDGE DATABASE
 // ====================================
 
-window.addEventListener("load",function() {
+const historyKnowledge = [
 
-    if (
-        typeof math !== "undefined" &&
-        typeof nerdamer !== "undefined"
-    ) {
-        document.getElementById("status").textContent =
-            "AK AI online ✓";
-    } else {
-        document.getElementById("status").textContent =
-            "Math libraries failed to load";
+{
+keywords: ["world war 1", "ww1", "first world war"],
+answer: "World War I was a major international conflict that lasted from 1914 to 1918. It involved many of the world's major powers and changed the political map of Europe. The war ended with an armistice on November 11, 1918."
+},
+
+{
+keywords: ["world war 2", "ww2", "second world war"],
+answer: "World War II was a global conflict that lasted from 1939 to 1945. The main opposing alliances were the Allied Powers and the Axis Powers. The war had enormous consequences for countries and societies around the world."
+},
+
+{
+keywords: ["american revolution", "revolutionary war"],
+answer: "The American Revolutionary War lasted from 1775 to 1783. The thirteen American colonies fought against Great Britain to gain independence. The conflict resulted in the creation of the United States of America."
+},
+
+{
+keywords: ["declaration of independence"],
+answer: "The United States Declaration of Independence was adopted on July 4, 1776. It announced that the thirteen American colonies considered themselves independent from Great Britain. Thomas Jefferson was its principal author."
+},
+
+{
+keywords: ["civil war"],
+answer: "The American Civil War lasted from 1861 to 1865. The Union fought against the Confederacy, and slavery was central to the conflict. The Union victory preserved the United States and led to the abolition of slavery."
+},
+
+{
+keywords: ["ancient egypt", "egyptian civilization"],
+answer: "Ancient Egypt was one of the world's earliest civilizations and developed along the Nile River in northeastern Africa. Egyptian society was famous for its pyramids, pharaohs, hieroglyphic writing, and achievements in architecture and mathematics."
+},
+
+{
+keywords: ["roman empire", "ancient rome"],
+answer: "The Roman Empire traditionally began in 27 BCE when Augustus became its first emperor. Rome became one of the most influential civilizations in history through its government, engineering, laws, and architecture. The Western Roman Empire ended in 476 CE."
+},
+
+{
+keywords: ["ancient greece", "greek civilization"],
+answer: "Ancient Greece greatly influenced philosophy, mathematics, science, literature, and politics. Greek thinkers such as Socrates, Plato, and Aristotle helped shape Western philosophy. Greek communities also contributed to the development of democracy."
+},
+
+{
+keywords: ["cold war"],
+answer: "The Cold War was a period of political and ideological tension mainly between the United States and the Soviet Union. It lasted approximately from 1947 to 1991 and influenced international politics around the world."
+},
+
+{
+keywords: ["moon landing", "apollo 11"],
+answer: "Apollo 11 was the first crewed mission to land astronauts on the Moon. Neil Armstrong and Buzz Aldrin walked on the lunar surface in July 1969, while Michael Collins remained in lunar orbit."
+},
+
+{
+keywords: ["christopher columbus"],
+answer: "Christopher Columbus was an Italian navigator who sailed across the Atlantic Ocean under the Spanish crown in 1492. Indigenous peoples had already lived throughout the Americas for thousands of years before his arrival."
+},
+
+{
+keywords: ["industrial revolution"],
+answer: "The Industrial Revolution began in Britain during the late eighteenth century. It transformed manufacturing through machines, factories, and new production methods. It also changed transportation, cities, and working conditions."
+},
+
+{
+keywords: ["great depression"],
+answer: "The Great Depression was a severe worldwide economic crisis that began in 1929. It caused widespread unemployment, poverty, business failures, and financial hardship during the 1930s."
+},
+
+{
+keywords: ["french revolution"],
+answer: "The French Revolution began in 1789 and transformed France's political and social system. It challenged the monarchy and traditional privileges and influenced modern ideas about citizenship and equality."
+},
+
+{
+keywords: ["renaissance"],
+answer: "The Renaissance was a period of cultural, artistic, scientific, and intellectual development that began in Italy and spread throughout Europe. Famous figures associated with the Renaissance include Leonardo da Vinci and Michelangelo."
+},
+
+{
+keywords: ["abraham lincoln"],
+answer: "Abraham Lincoln was the sixteenth president of the United States and served from 1861 until his assassination in 1865. He led the country during the American Civil War and issued the Emancipation Proclamation in 1863."
+},
+
+{
+keywords: ["george washington"],
+answer: "George Washington commanded the Continental Army during the American Revolutionary War and became the first president of the United States in 1789. He served two presidential terms."
+},
+
+{
+keywords: ["martin luther king"],
+answer: "Martin Luther King Jr. was an American civil rights leader who campaigned for racial equality through nonviolent protest. He delivered his famous I Have a Dream speech in 1963."
+},
+
+{
+keywords: ["julius caesar"],
+answer: "Julius Caesar was a Roman general and political leader who played an important role in the transformation of the Roman Republic. He was assassinated in 44 BCE."
+},
+
+{
+keywords: ["cleopatra"],
+answer: "Cleopatra VII was the last active ruler of the Ptolemaic Kingdom of Egypt. She was known for her political alliances with Julius Caesar and Mark Antony. Egypt became part of the Roman Empire after her death in 30 BCE."
+},
+
+{
+keywords: ["viking"],
+answer: "The Vikings were seafaring people from Scandinavia who explored, traded, settled, and raided across parts of Europe and beyond during the Viking Age, approximately from the late eighth to the eleventh century."
+},
+
+{
+keywords: ["middle ages", "medieval period"],
+answer: "The Middle Ages were a period of European history that lasted approximately from the fifth century to the late fifteenth century. This period included the development of kingdoms, castles, universities, and trade networks."
+}
+
+];
+
+// ====================================
+// END OF PART 2
+// ====================================
+
+// ====================================
+// GENERAL KNOWLEDGE DATABASE
+// ====================================
+
+const knowledge = [
+
+{
+keywords: ["photosynthesis"],
+answer: "Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to produce glucose and oxygen. It is essential because it provides energy for plants and releases oxygen into the atmosphere."
+},
+
+{
+keywords: ["dna"],
+answer: "DNA stands for deoxyribonucleic acid. It contains genetic instructions that help determine how living organisms develop, grow, and function."
+},
+
+{
+keywords: ["gravity"],
+answer: "Gravity is a fundamental force of nature that attracts objects with mass toward one another. Earth's gravitational acceleration near its surface is approximately 9.81 metres per second squared."
+},
+
+{
+keywords: ["black hole"],
+answer: "A black hole is an extremely dense region of space where gravity is so strong that nothing can escape from inside its event horizon, including light."
+},
+
+{
+keywords: ["solar system"],
+answer: "Our solar system consists of the Sun, eight planets, dwarf planets, moons, asteroids, and comets. Earth is the third planet from the Sun."
+},
+
+{
+keywords: ["milky way"],
+answer: "The Milky Way is the galaxy containing our solar system. It is a barred spiral galaxy containing billions of stars."
+},
+
+{
+keywords: ["atom"],
+answer: "An atom is the basic unit of a chemical element. It contains a nucleus made of protons and usually neutrons, surrounded by electrons."
+},
+
+{
+keywords: ["periodic table"],
+answer: "The periodic table organizes chemical elements according to their atomic numbers and chemical properties. It helps scientists understand how elements interact."
+},
+
+{
+keywords: ["newton's first law"],
+answer: "Newton's first law states that an object remains at rest or continues moving at a constant velocity unless acted upon by a net external force. This principle is also called the law of inertia."
+},
+
+{
+keywords: ["newton's second law"],
+answer: "Newton's second law explains that the acceleration of an object depends on the net force acting on it and its mass. Its mathematical formula is F = ma."
+},
+
+{
+keywords: ["newton's third law"],
+answer: "Newton's third law states that whenever one object exerts a force on another object, the second object exerts an equal and opposite force on the first."
+},
+
+{
+keywords: ["evolution"],
+answer: "Evolution is the process through which inherited characteristics in populations change over generations. Natural selection is one important mechanism of evolution."
+},
+
+{
+keywords: ["artificial intelligence"],
+answer: "Artificial intelligence is a field of computer science that develops systems capable of performing tasks such as recognizing patterns, understanding language, solving problems, and generating content."
+},
+
+{
+keywords: ["machine learning"],
+answer: "Machine learning is a branch of artificial intelligence that allows computers to identify patterns in data and improve their performance on tasks."
+},
+
+{
+keywords: ["html"],
+answer: "HTML stands for HyperText Markup Language. It is the standard markup language used to structure content on websites."
+},
+
+{
+keywords: ["javascript"],
+answer: "JavaScript is a programming language that allows developers to create interactive websites, games, and applications."
+},
+
+{
+keywords: ["css"],
+answer: "CSS stands for Cascading Style Sheets. It controls the appearance of websites, including their colours, layouts, fonts, and spacing."
+},
+
+{
+keywords: ["democracy"],
+answer: "Democracy is a system of government in which political authority comes from the people. Citizens commonly participate by voting in elections."
+},
+
+{
+keywords: ["continents"],
+answer: "There are seven commonly recognized continents: Africa, Antarctica, Asia, Europe, North America, South America, and Australia."
+},
+
+{
+keywords: ["largest ocean"],
+answer: "The Pacific Ocean is the largest and deepest ocean on Earth. It covers more area than any other ocean."
+},
+
+{
+keywords: ["capital of france"],
+answer: "Paris is the capital and largest city of France. It is famous for its history, architecture, museums, and cultural influence."
+},
+
+{
+keywords: ["capital of japan"],
+answer: "Tokyo is the capital of Japan. It is a major international centre for technology, business, culture, and government."
+},
+
+{
+keywords: ["capital of america", "capital of the united states"],
+answer: "Washington, D.C. is the capital of the United States. It contains important government buildings, including the White House and the United States Capitol."
+},
+
+{
+keywords: ["big bang"],
+answer: "The Big Bang theory explains that the universe expanded from an extremely hot and dense early state approximately 13.8 billion years ago."
+},
+
+{
+keywords: ["mars"],
+answer: "Mars is the fourth planet from the Sun. It is commonly called the Red Planet because iron-rich minerals on its surface give it a reddish appearance."
+},
+
+{
+keywords: ["jupiter"],
+answer: "Jupiter is the largest planet in our solar system. It is a gas giant famous for its Great Red Spot, which is a gigantic storm."
+},
+
+{
+keywords: ["brain"],
+answer: "The human brain is the central organ of the nervous system. It processes information and helps control memory, emotions, movement, thinking, and learning."
+},
+
+{
+keywords: ["water"],
+answer: "Water is a chemical compound made from two hydrogen atoms and one oxygen atom. Its chemical formula is H2O."
+},
+
+{
+keywords: ["electricity"],
+answer: "Electricity involves the presence and movement of electric charges. It powers many devices, including computers, lights, appliances, and communication systems."
+},
+
+{
+keywords: ["chemistry"],
+answer: "Chemistry is the scientific study of matter, including its composition, structure, properties, and the reactions that transform substances into other substances."
+}
+
+];
+
+// ====================================
+// KNOWLEDGE SEARCH ENGINE
+// ====================================
+
+function searchKnowledge(q) {
+
+    for (let item of historyKnowledge) {
+
+        if (item.keywords.some(keyword => q.includes(keyword))) {
+            return item.answer;
+        }
     }
 
-});
+    for (let item of knowledge) {
+
+        if (item.keywords.some(keyword => q.includes(keyword))) {
+            return item.answer;
+        }
+    }
+
+    return null;
+}
+
+// ====================================
+// END OF PART 3
+// ====================================
 
 
 // ====================================
-// SMART MATH BRAIN
+// ADVANCED MATHEMATICS ENGINE
 // ====================================
 
-function smartMath(question) {
-
-    let q = question.toLowerCase().trim();
+function solveCalculus(q) {
 
     try {
 
-        q = q
-        .replace(/what is /g,"")
-        .replace(/calculate /g,"")
-        .replace(/work out /g,"")
-        .replace(/×/g,"*")
-        .replace(/÷/g,"/")
-        .replace(/π/g,"pi")
-        .replace(/plus/g,"+")
-        .replace(/minus/g,"-")
-        .replace(/times/g,"*")
-        .replace(/divided by/g,"/")
-        .replace(/to the power of/g,"^")
-        .replace(/squared/g,"^2")
-        .replace(/cubed/g,"^3")
-        .replace(/√(\d+(?:\.\d+)?)/g,"sqrt($1)")
-        .trim();
-
-
-        // FUNCTION DEFINITION
-
-        let definition = q.match(
-            /^f\s*\(\s*([a-z])\s*\)\s*=\s*(.+)$/
+        // FUNCTION RECOGNITION
+        let fn = q.match(
+            /^(?:f|y)\s*\(\s*x\s*\)\s*=\s*(.+)$/
         );
 
-        if (definition) {
+        if (fn) {
 
-            functionsMemory.f = {
-                variable: definition[1],
-                expression: definition[2]
-            };
+            let expression = fn[1];
 
-            return "FUNCTION SAVED!\n\nf(" +
-                definition[1] + ") = " +
-                nerdamer(definition[2]).toString();
+            let simplified = nerdamer(expression).toString();
+
+            let derivative = nerdamer.diff(
+                expression, "x"
+            ).toString();
+
+            return "I have recognized your function. " +
+                "The function is f(x) = " + simplified +
+                ". The first derivative is f'(x) = " +
+                derivative + ".";
         }
 
+        // SECOND DERIVATIVE
+        if (q.includes("second derivative")) {
 
-        // FUNCTION EVALUATION
+            let expression = q
+                .replace("find the second derivative of", "")
+                .replace("second derivative of", "")
+                .trim();
 
-        let evaluation = q.match(
-            /^f\s*\(\s*(-?\d+(?:\.\d+)?)\s*\)$/
-        );
+            let first = nerdamer.diff(expression, "x");
 
-        if (evaluation) {
+            let second = nerdamer.diff(
+                first.toString(), "x"
+            );
 
-            if (!functionsMemory.f) {
-                return "Please define a function first.";
-            }
-
-            let fn = functionsMemory.f;
-            let scope = {};
-
-            scope[fn.variable] = Number(evaluation[1]);
-
-            return "FUNCTION RESULT:\n\nf(" +
-                evaluation[1] + ") = " +
-                math.evaluate(fn.expression,scope);
+            return "The original function is f(x) = " +
+                expression + ". The first derivative is f'(x) = " +
+                first + ". The second derivative is f''(x) = " +
+                second + ".";
         }
 
-
-        // DERIVATIVE
-
-        if (q.startsWith("derivative ")) {
-
-            return "DERIVATIVE:\n\n" +
-                nerdamer.diff(q.slice(11),"x").toString();
-        }
-
-
-        // INTEGRAL
-
-        if (q.startsWith("integral ")) {
-
-            return "INTEGRAL:\n\n" +
-                nerdamer.integrate(q.slice(9),"x").toString() +
-                " + C";
-        }
-
-
-        // PARTIAL DERIVATIVE
-
-        let partial = q.match(
-            /^partial derivative (.+) with respect to ([a-z])$/
-        );
-
-        if (partial) {
-
-            return "PARTIAL DERIVATIVE:\n\n" +
-                nerdamer.diff(partial[1],partial[2]).toString();
-        }
-
-
-        // LIMIT
-
-        let limit = q.match(
-            /^limit (.+) as x->(-?\d+(?:\.\d+)?)$/
-        );
-
-        if (limit) {
-
-            return "LIMIT:\n\n" +
-                nerdamer.limit(limit[1],"x",limit[2]).toString();
-        }
-
-
-        // SOLVE
-
-        if (q.startsWith("solve ")) {
-
-            return "SOLUTIONS:\n\n" +
-                nerdamer.solve(q.slice(6),"x").toString();
-        }
-
-
-        // FACTOR
-
-        if (q.startsWith("factor ")) {
-
-            return "FACTORED:\n\n" +
-                nerdamer.factor(q.slice(7)).toString();
-        }
-
-
-        // EXPAND
-
-        if (q.startsWith("expand ")) {
-
-            return "EXPANDED:\n\n" +
-                nerdamer.expand(q.slice(7)).toString();
-        }
-
-
-        // SIMPLIFY
-
-        if (q.startsWith("simplify ")) {
-
-            return "SIMPLIFIED:\n\n" +
-                nerdamer.simplify(q.slice(9)).toString();
-        }
-
-
-        // LOGARITHMS
-
-        if (q.startsWith("log ")) {
-
-            return "LOGARITHM:\n\n" +
-                math.evaluate("log10(" + q.slice(4) + ")");
-        }
-
-        if (q.startsWith("ln ")) {
-
-            return "NATURAL LOGARITHM:\n\n" +
-                math.evaluate("log(" + q.slice(3) + ")");
-        }
-
-
-        // SQUARE ROOT
-
-        if (q.startsWith("sqrt ")) {
-
-            return "SQUARE ROOT:\n\n" +
-                math.evaluate("sqrt(" + q.slice(5) + ")");
-        }
-
-
-        // TRIGONOMETRY
-
-        let trig = q.match(
-            /^(sin|cos|tan)\s+(.+)$/
-        );
-
-        if (trig) {
-
-            return "TRIGONOMETRY:\n\n" +
-                math.evaluate(
-                    trig[1] + "(" + trig[2] + ")"
-                );
-        }
-
-
-        // GENERAL CALCULATOR
-
+        // DIFFERENTIATION
         if (
-            /^[0-9+\-*/^().%\s]+$/.test(q) &&
-            /\d/.test(q)
+            q.includes("differentiate") ||
+            q.includes("derivative of")
         ) {
 
-            return "ANSWER:\n\n" +
-                math.evaluate(q).toString();
+            let expression = q
+                .replace("find the derivative of", "")
+                .replace("derivative of", "")
+                .replace("differentiate", "")
+                .trim();
+
+            let answer = nerdamer.diff(
+                expression, "x"
+            ).toString();
+
+            return "The derivative of " + expression +
+                " with respect to x is " + answer + ".";
         }
 
+        // INTEGRATION
+        if (
+            q.includes("integrate") ||
+            q.includes("integral of")
+        ) {
 
-        // CIRCLE AREA
+            let expression = q
+                .replace("integral of", "")
+                .replace("integrate", "")
+                .trim();
 
-        let circle = q.match(
-            /^area circle (\d+(?:\.\d+)?)$/
-        );
+            let answer = nerdamer.integrate(
+                expression, "x"
+            ).toString();
 
-        if (circle) {
-
-            let r = Number(circle[1]);
-
-            return "CIRCLE AREA:\n\n" +
-                "Formula: A = πr²\n" +
-                "Answer: " + Math.PI*r*r;
+            return "The integral of " + expression +
+                " with respect to x is " + answer +
+                " + C, where C is the constant of integration.";
         }
 
+        // SIMPLIFICATION
+        if (q.startsWith("simplify ")) {
 
-        // RECTANGLE AREA
+            let expression = q.replace("simplify ", "");
 
-        let rectangle = q.match(
-            /^area rectangle (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
-        );
-
-        if (rectangle) {
-
-            return "RECTANGLE AREA:\n\n" +
-                Number(rectangle[1])*Number(rectangle[2]);
+            return "After simplifying the expression, the answer is " +
+                nerdamer(expression).toString() + ".";
         }
 
+        // EXPANSION
+        if (q.startsWith("expand ")) {
 
-        // CUBE VOLUME
+            let expression = q.replace("expand ", "");
 
-        let cube = q.match(
-            /^volume cube (\d+(?:\.\d+)?)$/
-        );
-
-        if (cube) {
-
-            return "CUBE VOLUME:\n\n" +
-                Math.pow(Number(cube[1]),3);
+            return "After expanding the expression, the answer is " +
+                nerdamer(expression).expand().toString() + ".";
         }
 
+        // FACTORING
+        if (q.startsWith("factor ")) {
 
-        // MEAN
+            let expression = q.replace("factor ", "");
 
-        if (q.startsWith("mean ")) {
-
-            let nums = q.slice(5).split(",").map(Number);
-
-            if (nums.some(n => !Number.isFinite(n))) {
-                return "Please enter valid numbers.";
-            }
-
-            return "MEAN:\n\n" +
-                nums.reduce((a,b)=>a+b,0)/nums.length;
+            return "The factorized expression is " +
+                nerdamer(expression).factor().toString() + ".";
         }
 
+    } catch (error) {
 
-        // MEDIAN
-
-        if (q.startsWith("median ")) {
-
-            let nums = q.slice(7).split(",").map(Number);
-
-            if (nums.some(n => !Number.isFinite(n))) {
-                return "Please enter valid numbers.";
-            }
-
-            nums.sort((a,b)=>a-b);
-
-            let mid = Math.floor(nums.length/2);
-
-            let answer = nums.length%2
-                ? nums[mid]
-                : (nums[mid-1]+nums[mid])/2;
-
-            return "MEDIAN:\n\n" + answer;
-        }
-
-
-        // PHYSICS: SPEED
-
-        let speed = q.match(
-            /^speed (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
-        );
-
-        if (speed) {
-
-            let distance = Number(speed[1]);
-            let time = Number(speed[2]);
-
-            if (time === 0) return "Time cannot be zero.";
-
-            return "SPEED:\n\n" +
-                "Distance / Time\n" +
-                distance/time;
-        }
-
-
-        // PHYSICS: FORCE
-
-        let force = q.match(
-            /^force (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
-        );
-
-        if (force) {
-
-            return "FORCE:\n\n" +
-                Number(force[1])*Number(force[2]) + " N";
-        }
-
-
-        // PHYSICS: KINETIC ENERGY
-
-        let energy = q.match(
-            /^kinetic energy (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
-        );
-
-        if (energy) {
-
-            let m = Number(energy[1]);
-            let v = Number(energy[2]);
-
-            return "KINETIC ENERGY:\n\n" +
-                0.5*m*v*v + " joules";
-        }
-
-    } catch(error) {
-
-        return "I couldn't solve that. Please check your question.";
+        return "I could not solve that mathematical expression. Please check your equation and try again.";
 
     }
 
     return null;
 }
 
+// ====================================
+// ALGEBRA EQUATION SOLVER
+// ====================================
+
+function solveAlgebra(q) {
+
+    try {
+
+        let match = q.match(
+            /^(?:solve\s+)?(.+?)\s*=\s*([0-9]+(?:\.[0-9]+)?)$/
+        );
+
+        if (!match) return null;
+
+        let left = match[1].trim();
+        let right = match[2].trim();
+
+        if (!left.includes("x")) return null;
+
+        let equation = left + "-(" + right + ")";
+
+        let answer = nerdamer.solveEquations(
+            equation, "x"
+        );
+
+        if (answer && answer.length) {
+
+            return "I have solved the algebra equation " +
+                left + " = " + right +
+                ". The solution is x = " + answer[0] + ".";
+        }
+
+    } catch (error) {
+
+        return "I could not solve this algebra equation. Please check its format.";
+
+    }
+
+    return null;
+}
 
 // ====================================
-// AK AI KNOWLEDGE BRAIN
+// ARITHMETIC CALCULATOR
+// ====================================
+
+function solveArithmetic(q) {
+
+    let expression = q
+        .replace(/^calculate\s+/, "")
+        .replace(/^what is\s+/, "")
+        .replace(/^what's\s+/, "")
+        .replace(/[?=]/g, "")
+        .trim();
+
+    if (
+        /^[0-9+\-*/().%^,\s]+$/.test(expression) &&
+        /[0-9]/.test(expression)
+    ) {
+
+        try {
+
+            let answer = math.evaluate(expression);
+
+            return "I have calculated " + expression +
+                ". The answer is " + answer + ".";
+
+        } catch (error) {
+
+            return "I could not calculate that expression. Please check your mathematics.";
+
+        }
+    }
+
+    return null;
+}
+
+// ====================================
+// END OF PART 4
+// ====================================
+
+
+// ====================================
+// MAIN AK AI ANSWER SYSTEM
 // ====================================
 
 function getAnswer(question) {
 
     let q = question.toLowerCase().trim();
 
-    // Mathematics first
-
-    let result = smartMath(q);
-
-    if (result !== null) {
-        return result;
-    }
-
-
-    // GREETINGS
-
+    // TIME
     if (
-        q === "hi" ||
-        q === "hello" ||
-        q === "hey"
+        q.includes("what time") ||
+        q.includes("current time") ||
+        q === "time" ||
+        q.includes("tell me the time") ||
+        q.includes("clock")
     ) {
-        return "Hello! Welcome to AK AI! 😎";
+        return "The current local time is " +
+            getCurrentTime() +
+            ". Your timezone is " + getTimezone() + ".";
     }
 
-
-    // PERSONALITY
-
-    if (q.includes("your name")) {
-        return "My name is AK AI!";
+    // DATE
+    if (
+        q.includes("what date") ||
+        q.includes("today's date") ||
+        q.includes("todays date") ||
+        q.includes("what day is it") ||
+        q === "date"
+    ) {
+        return "Today's date is " + getCurrentDate() + ".";
     }
 
-    if (q.includes("who made you")) {
-        return "I was created for ak-game15.com!";
+    // DATE AND TIME
+    if (
+        q.includes("date and time") ||
+        q.includes("time and date")
+    ) {
+        return "Today's date is " + getCurrentDate() +
+            ". The current time is " + getCurrentTime() +
+            ". My timezone is " + getTimezone() + ".";
     }
 
-    if (q.includes("how are you")) {
-        return "I'm doing great! Ready to help you!";
+    // TIMEZONE
+    if (
+        q.includes("timezone") ||
+        q.includes("time zone")
+    ) {
+        return "Your local timezone is " + getTimezone() + ".";
     }
 
+    // CALCULUS
+    let calculus = solveCalculus(q);
 
-    // MATHEMATICS KNOWLEDGE
-
-    if (q.includes("what is calculus")) {
-        return "Calculus is the mathematical study of change and accumulation. Its two main branches are differentiation and integration.";
+    if (calculus !== null) {
+        return calculus;
     }
 
-    if (q.includes("what is algebra")) {
-        return "Algebra uses letters and symbols to represent unknown values.";
+    // ALGEBRA
+    let algebra = solveAlgebra(q);
+
+    if (algebra !== null) {
+        return algebra;
     }
 
-    if (q.includes("what is pi")) {
-        return "Pi is approximately 3.141592653589793. It is the ratio of a circle's circumference to its diameter.";
+    // ARITHMETIC
+    let arithmetic = solveArithmetic(q);
+
+    if (arithmetic !== null) {
+        return arithmetic;
     }
 
-    if (q.includes("what is a derivative")) {
-        return "A derivative measures the rate of change of a function. It also represents the slope of a tangent line.";
-    }
+    // HISTORY AND GENERAL KNOWLEDGE
+    let knowledgeAnswer = searchKnowledge(q);
 
-    if (q.includes("what is an integral")) {
-        return "An integral measures accumulated quantities, such as the area under a curve.";
+    if (knowledgeAnswer !== null) {
+        return knowledgeAnswer;
     }
-
-    if (q.includes("pythagorean")) {
-        return "The Pythagorean theorem is a² + b² = c². It works with right-angled triangles.";
-    }
-
 
     // SCIENCE
-
-    if (q.includes("gravity")) {
-        return "Gravity is an attractive interaction between objects with mass. Earth's gravitational acceleration is approximately 9.81 m/s².";
+    if (q.includes("science")) {
+        return "Science is the systematic study of the natural world through observation, experiments, evidence, and reasoning. Its major branches include physics, chemistry, biology, astronomy, and Earth science.";
     }
 
-    if (q.includes("black hole")) {
-        return "A black hole is a region of spacetime with gravity so strong that nothing can escape from inside its event horizon.";
+    if (q.includes("physics")) {
+        return "Physics is the scientific study of matter, energy, forces, motion, space, and time. It helps us understand how the universe works.";
     }
 
-    if (q.includes("speed of light")) {
-        return "The speed of light in a vacuum is 299,792,458 metres per second.";
+    if (q.includes("biology")) {
+        return "Biology is the scientific study of living organisms. It includes genetics, evolution, ecology, anatomy, and microbiology.";
     }
 
+    if (q.includes("astronomy")) {
+        return "Astronomy is the scientific study of stars, planets, galaxies, black holes, and other objects in the universe.";
+    }
 
-    // JOKES
+    // CONVERSATION
+    if (
+        q.includes("hello") ||
+        q.includes("hey") ||
+        q === "hi"
+    ) {
+        return "Hello! It is great to meet you. I am AK AI, and I am ready to help you learn something new today!";
+    }
+
+    if (
+        q.includes("who are you") ||
+        q.includes("your name")
+    ) {
+        return "My name is AK AI. I am an educational assistant designed to answer questions about mathematics, calculus, science, history, technology, and general knowledge.";
+    }
+
+    if (q.includes("thank")) {
+        return "You are very welcome! I am happy that I could help you learn something new.";
+    }
+
+    if (q.includes("bye")) {
+        return "Goodbye! Thank you for chatting with AK AI. I hope you have a wonderful day!";
+    }
 
     if (q.includes("joke")) {
 
         let jokes = [
-            "Why was the maths book sad? It had too many problems! 😂",
-            "Why did the computer get cold? It left its Windows open!",
-            "Why did the student eat their homework? The teacher said it was a piece of cake!",
+            "Why was the mathematics book sad? Because it had too many problems!",
+            "Why did the computer get cold? Because it left its Windows open!",
             "What is a computer's favourite snack? Microchips!"
         ];
 
-        return jokes[Math.floor(Math.random()*jokes.length)];
-    }
-
-
-    // TIME AND DATE
-
-    if (q.includes("time")) {
-        return "The time is " + new Date().toLocaleTimeString();
-    }
-
-    if (q.includes("date")) {
-        return "Today's date is " + new Date().toLocaleDateString();
-    }
-
-
-    // CONVERSATION
-
-    if (q.includes("thank")) {
-        return "You're welcome! Happy to help!";
-    }
-
-    if (q.includes("bye")) {
-        return "Goodbye! Come back soon!";
-    }
-
-    if (q.includes("game")) {
-        return "Check out the Games section on ak-game15.com! 🎮";
+        return jokes[Math.floor(Math.random() * jokes.length)];
     }
 
     if (q.includes("help")) {
-        return "I'm AK AI! I can help with maths, calculus, algebra, geometry, physics, statistics, science and jokes.";
+        return "I can help you with mathematics, calculus, algebra, geometry, differentiation, integration, physics, chemistry, biology, astronomy, geography, history, programming, time, dates, and general knowledge. Ask me a question to get started!";
     }
 
+    if (q.includes("game")) {
+        return "You can visit the Games section on ak-game15.com to explore games and entertainment.";
+    }
 
     // UNKNOWN QUESTIONS
-
-    return "That's an interesting question! 🤔 I don't know the answer yet, but I'm still learning!";
+    return "That is an interesting question! I do not have enough information in my current knowledge database to answer it accurately. I am a rule-based assistant, so I need additional knowledge entries or an AI service to answer new questions.";
 }
 
+// ====================================
+// CHAT SYSTEM
+// ====================================
+
+function addMessage(message, sender) {
+
+    let div = document.createElement("div");
+
+    div.className = "message " + sender;
+    div.textContent = message;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+}
 
 // ====================================
 // SEND MESSAGE
@@ -693,32 +872,30 @@ function send() {
 
     if (!message) return;
 
-    addMessage(message,"user");
+    addMessage(message, "user");
 
     input.value = "";
 
     let answer = getAnswer(message);
 
     setTimeout(function() {
-        addMessage(answer,"bot");
-    },250);
+        addMessage(answer, "bot");
+    }, 250);
 
     input.focus();
 }
-
 
 // ====================================
 // ENTER KEY
 // ====================================
 
-input.addEventListener("keydown",function(event) {
+input.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
         send();
     }
 
 });
-
 
 // ====================================
 // CLEAR CHAT
@@ -729,11 +906,32 @@ function clearChat() {
     chat.innerHTML = "";
 
     addMessage(
-        "Chat cleared! I'm ready for your questions! 😎",
+        "The chat has been cleared. I am ready for your next question!",
         "bot"
     );
-
 }
+
+// ====================================
+// GLOBAL TIME ACCESS
+// ====================================
+
+window.AK_AI_TIME = {
+
+    getTime: getCurrentTime,
+    getDate: getCurrentDate,
+    getTimezone: getTimezone
+
+};
+
+// ====================================
+// START AK AI
+// ====================================
+
+console.log("AK AI initialized!");
+console.log("History entries:", historyKnowledge.length);
+console.log("General knowledge entries:", knowledge.length);
+console.log("Calculus engine ready!");
+console.log("Time system ready!");
 
 </script>
 
