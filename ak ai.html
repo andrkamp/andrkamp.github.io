@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<p>does not know time and history</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AK AI</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    background: #080d1c;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+    background: #121a30;
+    border: 2px solid #2563eb;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(100deg,#1646a5,#dc2626);
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+.status {
+    font-size: 12px;
+    color: #bbf7d0;
+}
+
+#chat {
+    height: 450px;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+.message {
+    padding: 13px;
+    border-radius: 12px;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.user {
+    background: #2563eb;
+    margin-left: 15%;
+    text-align: right;
+}
+
+.bot {
+    background: #29344d;
+    margin-right: 15%;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    padding: 13px;
+    background: #0d1426;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 9px;
+    border: none;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 17px;
+    background: #dc2626;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.clear {
+    display: block;
+    margin: 12px auto;
+    background: #334155;
+}
+
+@media(max-width:450px) {
+    .controls {
+        flex-wrap: wrap;
+    }
+
+    .controls input {
+        width: 100%;
+        flex-basis: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>🤖 AK AI</h1>
+    <p>Your personal AI assistant</p>
+    <p>Advanced Mathematics & Science</p>
+    <div class="status" id="status">
+        Loading AI...
+    </div>
+</header>
+
+<div id="chat">
+    <div class="message bot">
+Hello! I'm AK AI! 😎
+
+I'm ready to help you with mathematics,
+science, calculus, algebra and more!
+
+What would you like to know?
+    </div>
+</div>
+
+<div class="controls">
+    <input
+        id="input"
+        type="text"
+        placeholder="Ask AK AI anything..."
+        autocomplete="off">
+    <button onclick="send()">Send</button>
+</div>
+
+<button class="clear" onclick="clearChat()">
+Clear Chat
+</button>
+
+</div>
+
+<script>
+
+// ====================================
+// AK AI MEMORY
+// ====================================
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+let functionsMemory = {};
+
+
+// ====================================
+// CHAT SYSTEM
+// ====================================
+
+function addMessage(message,type) {
+
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+    div.textContent = message;
+
+    chat.appendChild(div);
+
+    chat.scrollTop = chat.scrollHeight;
+}
+
+
+// ====================================
+// CHECK LIBRARIES
+// ====================================
+
+window.addEventListener("load",function() {
+
+    if (
+        typeof math !== "undefined" &&
+        typeof nerdamer !== "undefined"
+    ) {
+        document.getElementById("status").textContent =
+            "AK AI online ✓";
+    } else {
+        document.getElementById("status").textContent =
+            "Math libraries failed to load";
+    }
+
+});
+
+
+// ====================================
+// SMART MATH BRAIN
+// ====================================
+
+function smartMath(question) {
+
+    let q = question.toLowerCase().trim();
+
+    try {
+
+        q = q
+        .replace(/what is /g,"")
+        .replace(/calculate /g,"")
+        .replace(/work out /g,"")
+        .replace(/×/g,"*")
+        .replace(/÷/g,"/")
+        .replace(/π/g,"pi")
+        .replace(/plus/g,"+")
+        .replace(/minus/g,"-")
+        .replace(/times/g,"*")
+        .replace(/divided by/g,"/")
+        .replace(/to the power of/g,"^")
+        .replace(/squared/g,"^2")
+        .replace(/cubed/g,"^3")
+        .replace(/√(\d+(?:\.\d+)?)/g,"sqrt($1)")
+        .trim();
+
+
+        // FUNCTION DEFINITION
+
+        let definition = q.match(
+            /^f\s*\(\s*([a-z])\s*\)\s*=\s*(.+)$/
+        );
+
+        if (definition) {
+
+            functionsMemory.f = {
+                variable: definition[1],
+                expression: definition[2]
+            };
+
+            return "FUNCTION SAVED!\n\nf(" +
+                definition[1] + ") = " +
+                nerdamer(definition[2]).toString();
+        }
+
+
+        // FUNCTION EVALUATION
+
+        let evaluation = q.match(
+            /^f\s*\(\s*(-?\d+(?:\.\d+)?)\s*\)$/
+        );
+
+        if (evaluation) {
+
+            if (!functionsMemory.f) {
+                return "Please define a function first.";
+            }
+
+            let fn = functionsMemory.f;
+            let scope = {};
+
+            scope[fn.variable] = Number(evaluation[1]);
+
+            return "FUNCTION RESULT:\n\nf(" +
+                evaluation[1] + ") = " +
+                math.evaluate(fn.expression,scope);
+        }
+
+
+        // DERIVATIVE
+
+        if (q.startsWith("derivative ")) {
+
+            return "DERIVATIVE:\n\n" +
+                nerdamer.diff(q.slice(11),"x").toString();
+        }
+
+
+        // INTEGRAL
+
+        if (q.startsWith("integral ")) {
+
+            return "INTEGRAL:\n\n" +
+                nerdamer.integrate(q.slice(9),"x").toString() +
+                " + C";
+        }
+
+
+        // PARTIAL DERIVATIVE
+
+        let partial = q.match(
+            /^partial derivative (.+) with respect to ([a-z])$/
+        );
+
+        if (partial) {
+
+            return "PARTIAL DERIVATIVE:\n\n" +
+                nerdamer.diff(partial[1],partial[2]).toString();
+        }
+
+
+        // LIMIT
+
+        let limit = q.match(
+            /^limit (.+) as x->(-?\d+(?:\.\d+)?)$/
+        );
+
+        if (limit) {
+
+            return "LIMIT:\n\n" +
+                nerdamer.limit(limit[1],"x",limit[2]).toString();
+        }
+
+
+        // SOLVE
+
+        if (q.startsWith("solve ")) {
+
+            return "SOLUTIONS:\n\n" +
+                nerdamer.solve(q.slice(6),"x").toString();
+        }
+
+
+        // FACTOR
+
+        if (q.startsWith("factor ")) {
+
+            return "FACTORED:\n\n" +
+                nerdamer.factor(q.slice(7)).toString();
+        }
+
+
+        // EXPAND
+
+        if (q.startsWith("expand ")) {
+
+            return "EXPANDED:\n\n" +
+                nerdamer.expand(q.slice(7)).toString();
+        }
+
+
+        // SIMPLIFY
+
+        if (q.startsWith("simplify ")) {
+
+            return "SIMPLIFIED:\n\n" +
+                nerdamer.simplify(q.slice(9)).toString();
+        }
+
+
+        // LOGARITHMS
+
+        if (q.startsWith("log ")) {
+
+            return "LOGARITHM:\n\n" +
+                math.evaluate("log10(" + q.slice(4) + ")");
+        }
+
+        if (q.startsWith("ln ")) {
+
+            return "NATURAL LOGARITHM:\n\n" +
+                math.evaluate("log(" + q.slice(3) + ")");
+        }
+
+
+        // SQUARE ROOT
+
+        if (q.startsWith("sqrt ")) {
+
+            return "SQUARE ROOT:\n\n" +
+                math.evaluate("sqrt(" + q.slice(5) + ")");
+        }
+
+
+        // TRIGONOMETRY
+
+        let trig = q.match(
+            /^(sin|cos|tan)\s+(.+)$/
+        );
+
+        if (trig) {
+
+            return "TRIGONOMETRY:\n\n" +
+                math.evaluate(
+                    trig[1] + "(" + trig[2] + ")"
+                );
+        }
+
+
+        // GENERAL CALCULATOR
+
+        if (
+            /^[0-9+\-*/^().%\s]+$/.test(q) &&
+            /\d/.test(q)
+        ) {
+
+            return "ANSWER:\n\n" +
+                math.evaluate(q).toString();
+        }
+
+
+        // CIRCLE AREA
+
+        let circle = q.match(
+            /^area circle (\d+(?:\.\d+)?)$/
+        );
+
+        if (circle) {
+
+            let r = Number(circle[1]);
+
+            return "CIRCLE AREA:\n\n" +
+                "Formula: A = πr²\n" +
+                "Answer: " + Math.PI*r*r;
+        }
+
+
+        // RECTANGLE AREA
+
+        let rectangle = q.match(
+            /^area rectangle (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
+        );
+
+        if (rectangle) {
+
+            return "RECTANGLE AREA:\n\n" +
+                Number(rectangle[1])*Number(rectangle[2]);
+        }
+
+
+        // CUBE VOLUME
+
+        let cube = q.match(
+            /^volume cube (\d+(?:\.\d+)?)$/
+        );
+
+        if (cube) {
+
+            return "CUBE VOLUME:\n\n" +
+                Math.pow(Number(cube[1]),3);
+        }
+
+
+        // MEAN
+
+        if (q.startsWith("mean ")) {
+
+            let nums = q.slice(5).split(",").map(Number);
+
+            if (nums.some(n => !Number.isFinite(n))) {
+                return "Please enter valid numbers.";
+            }
+
+            return "MEAN:\n\n" +
+                nums.reduce((a,b)=>a+b,0)/nums.length;
+        }
+
+
+        // MEDIAN
+
+        if (q.startsWith("median ")) {
+
+            let nums = q.slice(7).split(",").map(Number);
+
+            if (nums.some(n => !Number.isFinite(n))) {
+                return "Please enter valid numbers.";
+            }
+
+            nums.sort((a,b)=>a-b);
+
+            let mid = Math.floor(nums.length/2);
+
+            let answer = nums.length%2
+                ? nums[mid]
+                : (nums[mid-1]+nums[mid])/2;
+
+            return "MEDIAN:\n\n" + answer;
+        }
+
+
+        // PHYSICS: SPEED
+
+        let speed = q.match(
+            /^speed (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
+        );
+
+        if (speed) {
+
+            let distance = Number(speed[1]);
+            let time = Number(speed[2]);
+
+            if (time === 0) return "Time cannot be zero.";
+
+            return "SPEED:\n\n" +
+                "Distance / Time\n" +
+                distance/time;
+        }
+
+
+        // PHYSICS: FORCE
+
+        let force = q.match(
+            /^force (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
+        );
+
+        if (force) {
+
+            return "FORCE:\n\n" +
+                Number(force[1])*Number(force[2]) + " N";
+        }
+
+
+        // PHYSICS: KINETIC ENERGY
+
+        let energy = q.match(
+            /^kinetic energy (\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)$/
+        );
+
+        if (energy) {
+
+            let m = Number(energy[1]);
+            let v = Number(energy[2]);
+
+            return "KINETIC ENERGY:\n\n" +
+                0.5*m*v*v + " joules";
+        }
+
+    } catch(error) {
+
+        return "I couldn't solve that. Please check your question.";
+
+    }
+
+    return null;
+}
+
+
+// ====================================
+// AK AI KNOWLEDGE BRAIN
+// ====================================
+
+function getAnswer(question) {
+
+    let q = question.toLowerCase().trim();
+
+    // Mathematics first
+
+    let result = smartMath(q);
+
+    if (result !== null) {
+        return result;
+    }
+
+
+    // GREETINGS
+
+    if (
+        q === "hi" ||
+        q === "hello" ||
+        q === "hey"
+    ) {
+        return "Hello! Welcome to AK AI! 😎";
+    }
+
+
+    // PERSONALITY
+
+    if (q.includes("your name")) {
+        return "My name is AK AI!";
+    }
+
+    if (q.includes("who made you")) {
+        return "I was created for ak-game15.com!";
+    }
+
+    if (q.includes("how are you")) {
+        return "I'm doing great! Ready to help you!";
+    }
+
+
+    // MATHEMATICS KNOWLEDGE
+
+    if (q.includes("what is calculus")) {
+        return "Calculus is the mathematical study of change and accumulation. Its two main branches are differentiation and integration.";
+    }
+
+    if (q.includes("what is algebra")) {
+        return "Algebra uses letters and symbols to represent unknown values.";
+    }
+
+    if (q.includes("what is pi")) {
+        return "Pi is approximately 3.141592653589793. It is the ratio of a circle's circumference to its diameter.";
+    }
+
+    if (q.includes("what is a derivative")) {
+        return "A derivative measures the rate of change of a function. It also represents the slope of a tangent line.";
+    }
+
+    if (q.includes("what is an integral")) {
+        return "An integral measures accumulated quantities, such as the area under a curve.";
+    }
+
+    if (q.includes("pythagorean")) {
+        return "The Pythagorean theorem is a² + b² = c². It works with right-angled triangles.";
+    }
+
+
+    // SCIENCE
+
+    if (q.includes("gravity")) {
+        return "Gravity is an attractive interaction between objects with mass. Earth's gravitational acceleration is approximately 9.81 m/s².";
+    }
+
+    if (q.includes("black hole")) {
+        return "A black hole is a region of spacetime with gravity so strong that nothing can escape from inside its event horizon.";
+    }
+
+    if (q.includes("speed of light")) {
+        return "The speed of light in a vacuum is 299,792,458 metres per second.";
+    }
+
+
+    // JOKES
+
+    if (q.includes("joke")) {
+
+        let jokes = [
+            "Why was the maths book sad? It had too many problems! 😂",
+            "Why did the computer get cold? It left its Windows open!",
+            "Why did the student eat their homework? The teacher said it was a piece of cake!",
+            "What is a computer's favourite snack? Microchips!"
+        ];
+
+        return jokes[Math.floor(Math.random()*jokes.length)];
+    }
+
+
+    // TIME AND DATE
+
+    if (q.includes("time")) {
+        return "The time is " + new Date().toLocaleTimeString();
+    }
+
+    if (q.includes("date")) {
+        return "Today's date is " + new Date().toLocaleDateString();
+    }
+
+
+    // CONVERSATION
+
+    if (q.includes("thank")) {
+        return "You're welcome! Happy to help!";
+    }
+
+    if (q.includes("bye")) {
+        return "Goodbye! Come back soon!";
+    }
+
+    if (q.includes("game")) {
+        return "Check out the Games section on ak-game15.com! 🎮";
+    }
+
+    if (q.includes("help")) {
+        return "I'm AK AI! I can help with maths, calculus, algebra, geometry, physics, statistics, science and jokes.";
+    }
+
+
+    // UNKNOWN QUESTIONS
+
+    return "That's an interesting question! 🤔 I don't know the answer yet, but I'm still learning!";
+}
+
+
+// ====================================
+// SEND MESSAGE
+// ====================================
+
+function send() {
+
+    let message = input.value.trim();
+
+    if (!message) return;
+
+    addMessage(message,"user");
+
+    input.value = "";
+
+    let answer = getAnswer(message);
+
+    setTimeout(function() {
+        addMessage(answer,"bot");
+    },250);
+
+    input.focus();
+}
+
+
+// ====================================
+// ENTER KEY
+// ====================================
+
+input.addEventListener("keydown",function(event) {
+
+    if (event.key === "Enter") {
+        send();
+    }
+
+});
+
+
+// ====================================
+// CLEAR CHAT
+// ====================================
+
+function clearChat() {
+
+    chat.innerHTML = "";
+
+    addMessage(
+        "Chat cleared! I'm ready for your questions! 😎",
+        "bot"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
