@@ -1,437 +1,923 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AK GAME 15</title>
 
-  <title>ak-game15.com</title>
+<link rel="stylesheet" href="styles.css">
 
-  <link rel="stylesheet" href="styles.css">
+<style>
+body {
+  background-image: url("https://static.vecteezy.com/system/resources/previews/055/325/015/large_2x/dynamic-blue-and-red-electric-lightning-bolt-with-striking-intensity-isolated-on-a-transparent-background-blue-red-electric-lightning-isolated-on-transparent-background-free-png.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-  <style>
-    /* Background image */
-    body {
-      background-image: url("https://static.vecteezy.com/system/resources/previews/055/325/015/large_2x/dynamic-blue-and-red-electric-lightning-bolt-with-striking-intensity-isolated-on-a-transparent-background-blue-red-electric-lightning-isolated-on-transparent-background-free-png.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-    }
+.account-box {
+  background: rgba(0,0,0,.9);
+  color: white;
+  border: 2px solid #36e68b;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px auto;
+  max-width: 450px;
+  text-align: center;
+}
 
-    /* Roast Machine */
-    .roast-machine {
-      text-align: center;
-      padding: 20px;
-      margin: 10px;
-      background: rgba(0, 0, 0, 0.85);
-      color: white;
-      border-radius: 12px;
-    }
+.account-box input {
+  padding: 12px;
+  width: 90%;
+  border-radius: 8px;
+  border: 0;
+  margin: 10px;
+  box-sizing: border-box;
+}
 
-    .roast-machine input {
-      padding: 12px;
-      width: 220px;
-      border-radius: 8px;
-      border: 1px solid gray;
-    }
+.account-box button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #36e68b;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
 
-    .roast-machine button {
-      padding: 12px;
-      background: red;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
+.account-box .ban-button {
+  background: #e53935;
+  color: white;
+}
 
-    #response {
-      color: orange;
-      font-size: 25px;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-  </style>
+.account-box .unban-button {
+  background: #428cff;
+  color: white;
+}
+
+/* LOGIN GATE */
+
+#login-area {
+  display: block;
+}
+
+#main-website {
+  display: none;
+}
+
+.roast-machine {
+  text-align: center;
+  padding: 20px;
+  margin: 10px;
+  background: rgba(0,0,0,.85);
+  color: white;
+  border-radius: 12px;
+}
+
+.roast-machine input {
+  padding: 12px;
+  width: 220px;
+  max-width: 80%;
+  border-radius: 8px;
+  border: 1px solid gray;
+}
+
+.roast-machine button {
+  padding: 12px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#response {
+  color: orange;
+  font-size: 25px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.game {
+  background: rgba(0,0,0,.85);
+  color: white;
+  padding: 15px;
+  margin: 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.game img {
+  max-width: 100px;
+  max-height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 10px auto;
+}
+
+.game a {
+  color: #36e68b;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.tabs {
+  text-align: center;
+  margin: 20px;
+}
+
+.tabs button {
+  padding: 12px 25px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #36e68b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  background: #00aaff;
+  color: white;
+}
+
+.panel {
+  display: none;
+  background: rgba(0,0,0,.75);
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px;
+}
+
+.panel.active {
+  display: block;
+}
+
+.music-toggle {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #36e68b;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+h1, h2, h3, h4 {
+  text-align: center;
+}
+
+#admin-player-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+</style>
 </head>
 
 <body>
 
-  <!-- ================= ROAST MACHINE ================= -->
+<!-- LOGIN SYSTEM -->
 
-  <div class="roast-machine">
+<div id="login-area" class="account-box">
 
-    <p>search</p>
+<h2>👤 AK GAME 15 ACCOUNT</h2>
 
-    <input
-      type="text"
-      id="search"
-      placeholder="Type something..."
-    >
+<input
+  id="account-username"
+  type="text"
+  maxlength="20"
+  placeholder="Enter username"
+>
 
-    <button type="button" onclick="roast()">
-     search
-    </button>
+<button type="button" onclick="loginUser()">
+LOGIN / REGISTER
+</button>
 
-    <p id="response"></p>
+<p id="account-message"></p>
 
-  </div>
+</div>
 
-  <script>
-    let roastTimer;
+<!-- EVERYTHING BELOW IS HIDDEN UNTIL LOGIN -->
 
-    function roast() {
+<div id="main-website">
 
-      let insults = [
-        "You're so ugly, your mirror filed a complaint! 💀",
-        "Your brain has left the chat! 😂",
-        "Even your shadow is embarrassed! 😭",
-        "You're built like a broken charger! 💀",
-        "Your personality needs a software update!",
-        "You're the reason instructions exist! 🤣",
-        "Even Internet Explorer is faster than you!",
-        "You're so dumb you ate the Sahara Desert thinking it was the Sahara Dessert!!!",
-        "Your WiFi has more connections than you!",
-        "Even a potato has more processing power!",
-        "You're built like a loading screen!",
-        "Google couldn't find your common sense!"
-      ];
+<!-- ACCOUNT DASHBOARD -->
 
-      let text = document.getElementById("search").value;
-      let response = document.getElementById("response");
+<div id="account-dashboard" class="account-box">
 
-      if (text.trim() !== "") {
+<h2>Welcome, <span id="player-name"></span>!</h2>
 
-        let random = Math.floor(Math.random() * insults.length);
+<p id="account-role">Player</p>
 
-        response.innerHTML = insults[random];
+<button type="button" onclick="logoutUser()">
+LOGOUT
+</button>
 
-        clearTimeout(roastTimer);
+<button
+  type="button"
+  id="admin-open"
+  style="display:none"
+  onclick="openAdminPanel()">
+🛡️ ADMIN PANEL
+</button>
 
-        roastTimer = setTimeout(function() {
-          response.innerHTML = "";
-        }, 5000);
-      }
+</div>
+
+<!-- ADMIN PANEL -->
+
+<div id="admin-panel" class="account-box"
+     style="display:none">
+
+<h2>🛡️ ADMIN PANEL</h2>
+
+<h3>Registered Players</h3>
+
+<div id="admin-player-list"></div>
+
+<button type="button" onclick="closeAdminPanel()">
+CLOSE
+</button>
+
+</div>
+
+<!-- ROAST MACHINE -->
+
+<div class="roast-machine">
+
+<h2>🔥 ROAST MACHINE 🔥</h2>
+
+<p>Search</p>
+
+<input type="text" id="search"
+       placeholder="Type something...">
+
+<button type="button" onclick="roast()">
+SEARCH
+</button>
+
+<p id="response"></p>
+
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<h1>welcome and</h1>
+
+<!-- NEW YEAR -->
+
+<div id="new-year" class="new-year">
+
+<canvas class="ny-canvas" aria-hidden="true"></canvas>
+
+<p class="ny-text">
+Happy New Year
+<span class="ny-year">2027</span>
+</p>
+
+</div>
+
+<!-- TABS -->
+
+<div class="tabs" role="tablist"
+     aria-label="Site sections">
+
+<button type="button" role="tab"
+  id="tab-games"
+  aria-controls="panel-games"
+  aria-selected="true">
+Games
+</button>
+
+<button type="button" role="tab"
+  id="tab-links"
+  aria-controls="panel-links"
+  aria-selected="false"
+  tabindex="-1">
+Links
+</button>
+
+</div>
+
+<!-- GAMES TAB -->
+
+<section class="panel active"
+  id="panel-games"
+  role="tabpanel"
+  aria-labelledby="tab-games"
+  tabindex="0">
+
+<h2>Games</h2>
+
+<div class="game">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/250px-Roblox_Corporation_2025_logo.svg.png"
+alt="Roblox logo">
+<a href="https://www.roblox.com/"
+target="_blank" rel="noopener noreferrer">Roblox</a>
+</div>
+
+<div class="game">
+<img src="https://iconape.com/wp-content/files/iu/380457/svg/380457.png"
+alt="Minecraft logo">
+<a href="https://www.minecraft.net/en-us"
+target="_blank" rel="noopener noreferrer">Minecraft</a>
+</div>
+
+<div class="game">
+<img src="https://gamescout.gg/wp-content/uploads/2023/10/game_fortnite.png"
+alt="Fortnite logo">
+<a href="https://www.fortnite.com/"
+target="_blank" rel="noopener noreferrer">Fortnite</a>
+</div>
+
+<div class="game">
+<img src="https://www.minikoyuncu.org/wp-content/uploads/2025/11/thief-puzzle.png"
+alt="Thief Puzzle logo">
+<a href="https://www.crazygames.com/game/thief-puzzle"
+target="_blank" rel="noopener noreferrer">Thief Puzzle</a>
+</div>
+
+<div class="game">
+<img src="https://kevin.games/assets/images/new/geometry-dash.png"
+alt="Geometry Dash logo">
+<a href="https://geodash.org/"
+target="_blank" rel="noopener noreferrer">Geometry Dash</a>
+</div>
+
+<div class="game">
+<img src="https://img.favpng.com/1/22/21/subway-surfers-gangstar-new-orleans-openworld-blades-of-brim-game-table-top-racing-png-favpng-7XBUvUCKmmfqwy5LeGeszfV49_t.jpg"
+alt="Subway Surfers logo">
+<a href="https://www.playmox.com/game/subway-surfers/#google_vignette"
+target="_blank" rel="noopener noreferrer">Subway Surfers</a>
+</div>
+
+<div class="game">
+<img src="https://www.doodlebaseballgame.com/data/image/options/logo-doodle-baseball.webp"
+alt="Doodle Baseball">
+<a href="https://www.google.com/logos/2019/july4th19/r6/july4th19.html"
+target="_blank" rel="noopener noreferrer">Doodle Baseball</a>
+</div>
+
+<div class="game">
+<img src="https://c.mql5.com/avatar/2023/4/644AD34D-02E0_big.png"
+alt="Dino game">
+<a href="https://chromedino.com/"
+target="_blank" rel="noopener noreferrer">Internet Dino Game</a>
+</div>
+
+<!-- MY GAMES -->
+
+<h2>My Games</h2>
+
+<div class="game">
+<a href="car-maze.html">Car Maze</a>
+<p>Drive the car to the checkered flag and earn tokens.</p>
+<h3>Reward for playing: 100000 tokens</h3>
+</div>
+
+<div class="game">
+<a href="pig-vs-pig.html">Pig vs Pig</a>
+<p>Eat the other pig's acorns before it eats yours.</p>
+</div>
+
+<div class="game">
+<a href="checkers.html">Checkers</a>
+<p>A two-player board game, red against black.</p>
+<h3>No AI bots, only people!</h3>
+</div>
+
+<div class="game">
+<a href="smiley-dash.html">Smiley Dash</a>
+<p>A Geometry Dash-style game: jump over the purple and pink balls.</p>
+</div>
+
+<div class="game">
+<a href="space-shooter.html">Space Shooter</a>
+<p>Shoot down the spaceships before they reach the bottom.</p>
+</div>
+
+<p>More games coming soon...</p>
+
+</section>
+
+<!-- LINKS TAB -->
+
+<section class="panel"
+  id="panel-links"
+  role="tabpanel"
+  aria-labelledby="tab-links"
+  tabindex="0">
+
+<h2>Other Websites</h2>
+
+<h4>(Not made by me)</h4>
+
+<div class="game">
+<a href="https://playgama.com/"
+target="_blank" rel="noopener noreferrer">Other Website #1</a>
+</div>
+
+<div class="game">
+<a href="https://freegames.org/"
+target="_blank" rel="noopener noreferrer">Other Website #2</a>
+</div>
+
+<div class="game">
+<a href="https://www.crazygames.com/"
+target="_blank" rel="noopener noreferrer">Other Website #3</a>
+</div>
+
+<div class="game">
+<a href="https://jackburkes.com/"
+target="_blank" rel="noopener noreferrer">Other Website #4</a>
+<p>By jack.b</p>
+</div>
+
+<div class="game">
+<a href="https://kyles-fungames.netlify.app/"
+target="_blank" rel="noopener noreferrer">Other Website #5</a>
+<p>By kyle.s</p>
+</div>
+
+<!-- PAST VERSIONS -->
+
+<h2>Past Versions</h2>
+
+<div class="game">
+<a href="ver%201.00.00%20.html">ver 1.00.00</a>
+</div>
+
+<div class="game">
+<a href="ver%202.00.01.html">ver 2.00.01</a>
+<p>Our biggest update yet!</p>
+</div>
+
+<div class="game">
+<a href="ver%2002.04.06.html">ver 02.04.06</a>
+</div>
+
+<div class="game">
+<a href="ver%202.5.0.html">ver 02.05.00</a>
+</div>
+
+<!-- TAB LINKS -->
+
+<h2>Tab Links</h2>
+
+<div class="game"><a href="images.html">Images</a></div>
+<div class="game"><a href="videos.html">Videos</a></div>
+<div class="game"><a href="code.html">Code</a></div>
+<div class="game"><a href="credits.html">Credits</a></div>
+<div class="game"><a href="feedback.html">Feedback</a></div>
+<div class="game"><a href="viewers.html">Viewers</a></div>
+
+<h2>Our Links</h2>
+
+<a href="ak ai.html">AK AI</a>
+
+</section>
+
+<!-- FOOTER -->
+
+<h2>For more admin and rewards, play more!</h2>
+
+<h4>ver 02.05.08 — ak ai</h4>
+
+<!-- MUSIC -->
+
+<audio
+id="bg-music"
+src="background-music.mp3"
+loop
+preload="auto">
+</audio>
+
+<button type="button"
+id="music-toggle"
+class="music-toggle">
+Play music
+</button>
+
+<!-- ACCOUNT SCRIPT -->
+
+<script>
+
+const ADMIN_NAMES = ["admin#1", "admin#2"];
+
+function readAccounts() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("ak15Accounts") || "{}"
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveAccounts(accounts) {
+  localStorage.setItem(
+    "ak15Accounts",
+    JSON.stringify(accounts)
+  );
+}
+
+function loginUser() {
+
+  let username = document
+    .getElementById("account-username")
+    .value.trim();
+
+  let message =
+    document.getElementById("account-message");
+
+  if (!username) {
+    message.textContent = "Enter a username first!";
+    return;
+  }
+
+  let accounts = readAccounts();
+
+  if (!accounts[username]) {
+    accounts[username] = { banned: false };
+  }
+
+  if (accounts[username].banned) {
+    message.textContent = "🚫 This username is banned!";
+    return;
+  }
+
+  saveAccounts(accounts);
+
+  localStorage.setItem("ak15CurrentUser", username);
+
+  message.textContent = "";
+
+  showAccount(username);
+}
+
+function showAccount(username) {
+
+  document.getElementById("login-area")
+    .style.display = "none";
+
+  document.getElementById("main-website")
+    .style.display = "block";
+
+  document.getElementById("account-dashboard")
+    .style.display = "block";
+
+  document.getElementById("player-name")
+    .textContent = username;
+
+  let admin = ADMIN_NAMES.includes(username);
+
+  document.getElementById("account-role")
+    .textContent = admin
+      ? "🛡️ Administrator"
+      : "👤 Player";
+
+  document.getElementById("admin-open")
+    .style.display = admin
+      ? "inline-block"
+      : "none";
+}
+
+function logoutUser() {
+
+  localStorage.removeItem("ak15CurrentUser");
+
+  document.getElementById("main-website")
+    .style.display = "none";
+
+  document.getElementById("account-dashboard")
+    .style.display = "none";
+
+  document.getElementById("admin-panel")
+    .style.display = "none";
+
+  document.getElementById("login-area")
+    .style.display = "block";
+
+  document.getElementById("account-username").value = "";
+
+}
+
+function openAdminPanel() {
+
+  let username =
+    localStorage.getItem("ak15CurrentUser");
+
+  if (!ADMIN_NAMES.includes(username)) return;
+
+  document.getElementById("admin-panel")
+    .style.display = "block";
+
+  displayPlayers();
+}
+
+function closeAdminPanel() {
+  document.getElementById("admin-panel")
+    .style.display = "none";
+}
+
+function displayPlayers() {
+
+  let list =
+    document.getElementById("admin-player-list");
+
+  let accounts = readAccounts();
+
+  list.replaceChildren();
+
+  Object.keys(accounts).forEach(username => {
+
+    if (ADMIN_NAMES.includes(username)) return;
+
+    let banned = accounts[username].banned;
+
+    let row = document.createElement("div");
+
+    row.style.padding = "12px";
+    row.style.margin = "8px";
+    row.style.background = "#263b4c";
+    row.style.borderRadius = "8px";
+
+    let name = document.createElement("span");
+
+    name.textContent =
+      username + " " + (banned ? "🚫" : "🟢");
+
+    let button = document.createElement("button");
+
+    button.textContent = banned ? "UNBAN" : "BAN";
+
+    button.className = banned
+      ? "unban-button"
+      : "ban-button";
+
+    button.onclick = function() {
+
+      let currentAdmin =
+        localStorage.getItem("ak15CurrentUser");
+
+      if (!ADMIN_NAMES.includes(currentAdmin)) return;
+
+      let updated = readAccounts();
+
+      if (!updated[username]) return;
+
+      updated[username].banned =
+        !updated[username].banned;
+
+      saveAccounts(updated);
+
+      displayPlayers();
+    };
+
+    row.appendChild(name);
+    row.appendChild(button);
+
+    list.appendChild(row);
+
+  });
+
+  if (!list.children.length) {
+    list.textContent = "No players registered yet.";
+  }
+}
+
+/* ALWAYS REQUIRE LOGIN */
+
+(function() {
+
+  localStorage.removeItem("ak15CurrentUser");
+
+  document.getElementById("login-area")
+    .style.display = "block";
+
+  document.getElementById("main-website")
+    .style.display = "none";
+
+  document.getElementById("account-dashboard")
+    .style.display = "none";
+
+  document.getElementById("admin-panel")
+    .style.display = "none";
+
+})();
+
+</script>
+
+<!-- ROAST SCRIPT -->
+
+<script>
+
+let roastTimer;
+
+function roast() {
+
+  let insults = [
+    "You're so ugly, your mirror filed a complaint! 💀",
+    "Your brain has left the chat! 😂",
+    "Even your shadow is embarrassed! 😭",
+    "You're built like a broken charger! 💀",
+    "Your personality needs a software update!",
+    "You're the reason instructions exist! 🤣",
+    "Even Internet Explorer is faster than you!",
+    "You're so dumb you ate the Sahara Desert thinking it was the Sahara Dessert!!!",
+    "Your WiFi has more connections than you!",
+    "Even a potato has more processing power!",
+    "You're built like a loading screen!",
+    "Google couldn't find your common sense!"
+  ];
+
+  let text = document.getElementById("search").value;
+
+  let response = document.getElementById("response");
+
+  if (text.trim() !== "") {
+
+    let random = Math.floor(
+      Math.random() * insults.length
+    );
+
+    response.textContent = insults[random];
+
+    clearTimeout(roastTimer);
+
+    roastTimer = setTimeout(function() {
+      response.textContent = "";
+    }, 5000);
+  }
+}
+
+</script>
+
+<!-- TAB SWITCHING -->
+
+<script>
+
+const tabButtons = document.querySelectorAll(
+  '.tabs [role="tab"]'
+);
+
+const panels = document.querySelectorAll('.panel');
+
+function activateTab(tab) {
+
+  tabButtons.forEach(button => {
+
+    let selected = button === tab;
+
+    button.setAttribute(
+      "aria-selected",
+      String(selected)
+    );
+
+    button.tabIndex = selected ? 0 : -1;
+
+  });
+
+  panels.forEach(panel => {
+
+    panel.classList.toggle(
+      "active",
+      panel.id === tab.getAttribute("aria-controls")
+    );
+
+  });
+
+}
+
+tabButtons.forEach((tab, index) => {
+
+  tab.addEventListener("click", function() {
+    activateTab(tab);
+  });
+
+  tab.addEventListener("keydown", function(event) {
+
+    if (
+      event.key === "ArrowRight" ||
+      event.key === "ArrowLeft"
+    ) {
+
+      event.preventDefault();
+
+      let next = event.key === "ArrowRight"
+        ? (index + 1) % tabButtons.length
+        : (index - 1 + tabButtons.length) %
+          tabButtons.length;
+
+      tabButtons[next].focus();
+      activateTab(tabButtons[next]);
     }
-  </script>
 
-  <!-- ================= MAIN WEBSITE ================= -->
+  });
 
-  <h1>welcome and</h1>
+});
 
-  <!-- New Year greeting -->
+</script>
 
-  <div id="new-year" class="new-year">
+<!-- BACKGROUND MUSIC -->
 
-    <canvas class="ny-canvas" aria-hidden="true"></canvas>
+<script>
 
-    <p class="ny-text">
-      Happy New Year <span class="ny-year">2027</span>
-    </p>
+(function() {
 
-  </div>
+  var music = document.getElementById("bg-music");
+  var toggle = document.getElementById("music-toggle");
 
-  <script src="new-year.js"></script>
+  if (!music || !toggle) return;
 
-  <!-- ================= TAB BUTTONS ================= -->
+  music.volume = 0.4;
 
-  <div class="tabs" role="tablist" aria-label="Site sections">
+  var userStopped = false;
 
-    <button
-      type="button"
-      role="tab"
-      id="tab-games"
-      aria-controls="panel-games"
-      aria-selected="true">
-      Games
-    </button>
+  function showToggle() {
 
-    <button
-      type="button"
-      role="tab"
-      id="tab-links"
-      aria-controls="panel-links"
-      aria-selected="false"
-      tabindex="-1">
-      Links
-    </button>
+    toggle.textContent = music.paused
+      ? "Play music"
+      : "Stop music";
 
-  </div>
+  }
 
-  <!-- ================= GAMES TAB ================= -->
+  music.addEventListener("play", showToggle);
+  music.addEventListener("pause", showToggle);
 
-  <section
-    class="panel"
-    id="panel-games"
-    role="tabpanel"
-    aria-labelledby="tab-games"
-    tabindex="0">
+  showToggle();
 
-    <h2>Games</h2>
+  toggle.addEventListener("click", function() {
 
-    <!-- Other games -->
+    if (music.paused) {
 
-    <div class="game">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Roblox_Corporation_2025_logo.svg/250px-Roblox_Corporation_2025_logo.svg.png" alt="Roblox logo">
-      <a href="https://www.roblox.com/" target="_blank" rel="noopener noreferrer">Roblox</a>
-    </div>
+      userStopped = false;
 
-    <div class="game">
-      <img src="https://iconape.com/wp-content/files/iu/380457/svg/380457.png" alt="Minecraft logo">
-      <a href="https://www.minecraft.net/en-us" target="_blank" rel="noopener noreferrer">Minecraft</a>
-    </div>
+      music.play().catch(showToggle);
 
-    <div class="game">
-      <img src="https://gamescout.gg/wp-content/uploads/2023/10/game_fortnite.png" alt="Fortnite logo">
-      <a href="https://www.fortnite.com/" target="_blank" rel="noopener noreferrer">Fortnite</a>
-    </div>
+    } else {
 
-    <div class="game">
-      <img src="https://www.minikoyuncu.org/wp-content/uploads/2025/11/thief-puzzle.png" alt="Thief Puzzle logo">
-      <a href="https://www.crazygames.com/game/thief-puzzle" target="_blank" rel="noopener noreferrer">Thief Puzzle</a>
-    </div>
+      userStopped = true;
 
-    <div class="game">
-      <img src="https://kevin.games/assets/images/new/geometry-dash.png" alt="Geometry Dash logo">
-      <a href="https://geodash.org/" target="_blank" rel="noopener noreferrer">Geometry Dash</a>
-    </div>
+      music.pause();
 
-    <div class="game">
-      <img src="https://img.favpng.com/1/22/21/subway-surfers-gangstar-new-orleans-openworld-blades-of-brim-game-table-top-racing-png-favpng-7XBUvUCKmmfqwy5LeGeszfV49_t.jpg" alt="Subway Surfers logo">
-      <a href="https://www.playmox.com/game/subway-surfers/#google_vignette" target="_blank" rel="noopener noreferrer">Subway Surfers</a>
-    </div>
+    }
 
-    <div class="game">
-      <img src="https://www.doodlebaseballgame.com/data/image/options/logo-doodle-baseball.webp" alt="Doodle Baseball image">
-      <a href="https://www.google.com/logos/2019/july4th19/r6/july4th19.html" target="_blank" rel="noopener noreferrer">Doodle Baseball</a>
-    </div>
+  });
 
-    <div class="game">
-      <img src="https://c.mql5.com/avatar/2023/4/644AD34D-02E0_big.png" alt="Dino game image">
-      <a href="https://chromedino.com/" target="_blank" rel="noopener noreferrer">Internet Dino Game</a>
-    </div>
+  function start(event) {
 
-    <!-- My games -->
+    if (userStopped || !music.paused) return;
 
-    <h2>My Games</h2>
+    if (
+      event &&
+      event.target &&
+      event.target.closest &&
+      event.target.closest("#music-toggle")
+    ) {
+      return;
+    }
 
-    <div class="game">
-      <a href="car-maze.html">Car Maze</a>
-      <span>Drive the car to the checkered flag and earn tokens.</span>
-      <h3>Reward for playing: 100000 tokens</h3>
-    </div>
+    music.play().then(function() {
 
-    <div class="game">
-      <a href="pig-vs-pig.html">Pig vs Pig</a>
-      <span>Eat the other pig's acorns before it eats yours.</span>
-    </div>
+      ["pointerdown", "keydown", "touchstart"]
+        .forEach(function(evt) {
 
-    <div class="game">
-      <a href="checkers.html">Checkers</a>
-      <span>A two-player board game, red against black.</span>
-      <h3>No AI bots, only people!</h3>
-    </div>
+          document.removeEventListener(evt, start);
 
-    <div class="game">
-      <a href="smiley-dash.html">Smiley Dash</a>
-      <span>A Geometry Dash-style game: jump over the purple and pink balls.</span>
-    </div>
-
-    <div class="game">
-      <a href="space-shooter.html">Space Shooter</a>
-      <span>Shoot down the spaceships before they reach the bottom.</span>
-    </div>
-
-    <p>More games coming soon...</p>
-
-  </section>
-
-  <!-- ================= LINKS TAB ================= -->
-
-  <section
-    class="panel"
-    id="panel-links"
-    role="tabpanel"
-    aria-labelledby="tab-links"
-    tabindex="0">
-
-    <h2>Other Websites</h2>
-
-    <h4>(Not made by me)</h4>
-
-    <div class="game">
-      <a href="https://playgama.com/" target="_blank" rel="noopener noreferrer">Other Website #1</a>
-    </div>
-
-    <div class="game">
-      <a href="https://freegames.org/" target="_blank" rel="noopener noreferrer">Other Website #2</a>
-    </div>
-
-    <div class="game">
-      <a href="https://www.crazygames.com/" target="_blank" rel="noopener noreferrer">Other Website #3</a>
-    </div>
-
-    <div class="game">
-      <a href="https://jackburkes.com/" target="_blank" rel="noopener noreferrer">Other Website #4</a>
-      <p>By jack.b</p>
-    </div>
-
-    <div class="game">
-      <a href="https://kyles-fungames.netlify.app/" target="_blank" rel="noopener noreferrer">Other Website #5</a>
-      <p>By kyle.s</p>
-    </div>
-
-    <!-- Past versions -->
-
-    <h2>Past Versions</h2>
-
-    <div class="game">
-      <a href="ver%201.00.00%20.html">ver 1.00.00</a>
-    </div>
-
-    <div class="game">
-      <a href="ver%202.00.01.html">ver 2.00.01</a>
-      <p>Our biggest update yet!</p>
-    </div>
-
-    <div class="game">
-      <a href="ver%2002.04.06.html">ver 02.04.06</a>
-    </div>
-
-    <div class="game">
-      <a href="ver%202.5.0.html">ver 02.05.00</a>
-    </div>
-
-    <!-- Tab links -->
-
-    <h2>Tab Links</h2>
-
-    <div class="game">
-      <a href="images.html">Images</a>
-    </div>
-
-    <div class="game">
-      <a href="videos.html">Videos</a>
-    </div>
-
-    <div class="game">
-      <a href="code.html">Code</a>
-    </div>
-
-    <div class="game">
-      <a href="credits.html">Credits</a>
-    </div>
-
-    <div class="game">
-      <a href="feedback.html">Feedback</a>
-    </div>
-
-    <div class="game">
-      <a href="viewers.html">Viewers</a>
-    </div>
-  <h2>our links</h2>
-<a href="ak ai.html">ak ai</a>
-  </section>
-
-  <!-- ================= FOOTER ================= -->
-
-  <h2>For more admin and rewards, play more!</h2>
-
-  <h4>ver 02.05.08 &mdash;ak ai</h4>
-
-  <!-- Tab switching code -->
-
-  <script src="tabs.js"></script>
-
-  <!-- ================= BACKGROUND MUSIC ================= -->
-
-  <audio
-    id="bg-music"
-    src="background-music.mp3"
-    autoplay
-    loop
-    preload="auto">
-  </audio>
-
-  <button type="button" id="music-toggle" class="music-toggle">
-    Play music
-  </button>
-
-  <script>
-    (function () {
-
-      var music = document.getElementById('bg-music');
-      var toggle = document.getElementById('music-toggle');
-
-      if (!music || !toggle) return;
-
-      music.volume = 0.4;
-
-      var userStopped = false;
-
-      function showToggle() {
-        toggle.textContent = music.paused
-          ? 'Play music'
-          : 'Stop music';
-      }
-
-      music.addEventListener('play', showToggle);
-      music.addEventListener('pause', showToggle);
-
-      showToggle();
-
-      toggle.addEventListener('click', function () {
-
-        if (music.paused) {
-
-          userStopped = false;
-
-          music.play().catch(function () {
-            showToggle();
-          });
-
-        } else {
-
-          userStopped = true;
-          music.pause();
-
-        }
-
-      });
-
-      function start(e) {
-
-        if (userStopped || !music.paused) return;
-
-        if (
-          e &&
-          e.target &&
-          e.target.closest &&
-          e.target.closest('#music-toggle')
-        ) {
-          return;
-        }
-
-        music.play().then(function () {
-
-          ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-            document.removeEventListener(evt, start);
-          });
-
-        }).catch(function () {
-          // Wait for another visitor interaction.
         });
 
-      }
+    }).catch(function() {});
 
-      ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-        document.addEventListener(evt, start);
-      });
+  }
 
-      start();
+  ["pointerdown", "keydown", "touchstart"]
+    .forEach(function(evt) {
 
-    })();
-  </script>
+      document.addEventListener(evt, start);
 
+    });
+
+  start();
+
+})();
+
+</script>
+
+<!-- NEW YEAR EFFECT -->
+
+<script src="new-year.js"></script>
+
+</div>
 </body>
 </html>
+
